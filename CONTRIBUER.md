@@ -250,4 +250,4 @@ Avant de proposer un changement :
 
 ## Signaler une faille
 
-Pas dans un ticket public. Chaque site KOMUNÆ donne une adresse dans `/.well-known/security.txt`. Celle de l'équipe du logiciel est la constante `FAILLES` de `app/noyau.php` : elle reste à choisir avant la publication.
+Pas dans un ticket public. Chaque site KOMUNÆ donne une adresse dans `/.well-known/security.txt`. Celle de l'équipe est la page « Report a vulnerability » de ce dépôt : voir [SECURITY.md](SECURITY.md).

@@ -130,7 +130,7 @@ try {
   // Signaler une faille
   r = await h.demander('/.well-known/security.txt');
   const courriel = JSON.parse(sql("SELECT valeur FROM reglages WHERE cle='courriel'")[0]?.[0] || '""');
-  verifier('adresse pour signaler une faille', courriel ? r.code === 200 && r.texte.includes(`Contact: mailto:${courriel}`) && /Expires: 20\d\d-/.test(r.texte) : r.code === 404, r.code + ' ' + r.texte);
+  verifier('adresse pour signaler une faille : l\'équipe, puis la mairie', r.code === 200 && /Contact: https:\/\/\S+/.test(r.texte) && (!courriel || r.texte.includes(`Contact: mailto:${courriel}`)) && /Expires: 20\d\d-/.test(r.texte), r.code + ' ' + r.texte);
 
   // Effacement automatique
   sql(`INSERT INTO messages (nom, courriel, texte, cree) VALUES ('Vieux','v@exemple.fr','x','${jour(-400)}T10:00:00+01:00'), ('Récent','r@exemple.fr','x','${jour(-300)}T10:00:00+01:00')`);
