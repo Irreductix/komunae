@@ -1,0 +1,10 @@
+.cantine { padding-block: var(--air) calc(var(--air) + 1rem); }
+.cantine h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1rem; font-size: 1.3rem; }
+.menus { list-style: none; margin: 0 0 2.2rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.5rem), 1fr)); border: 1.5px solid var(--encre); border-radius: 12px; overflow: hidden; }
+.menus > li { margin: -1.5px 0 0 -1.5px; padding: .9rem 1rem 1.1rem; border-top: 1.5px solid var(--encre); border-left: 1.5px solid var(--encre); }
+.menus h3 { margin: 0 0 .7rem; font: 500 .86rem/1.3 var(--mono); letter-spacing: 0; }
+.menus ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; font-weight: 550; line-height: 1.3; }
+.menus ul li + li { padding-top: .4rem; border-top: 1px dashed var(--trait); }
+.menus .ce-jour { background: var(--vive); color: var(--nuit); }
+.menus .ce-jour ul li + li { border-top-color: var(--vive-3); }
+.cantine-info { max-width: 58rem; }

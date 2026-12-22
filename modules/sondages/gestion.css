@@ -1,0 +1,7 @@
+.resultats-s { list-style: none; padding: 0; margin: 0 0 .5rem; max-width: 30rem; }
+.resultats-s li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; padding: .4rem 0; }
+.resultats-s b { font: 600 .92rem var(--mono); }
+.resultats-s svg { grid-column: 1 / -1; width: 100%; height: 7px; border-radius: 4px; }
+.resultats-s rect { fill: var(--commune); }
+.resultats-s .fond-s { fill: var(--g-fond, var(--voile)); }
+.g .resultats-s { max-width: none; }

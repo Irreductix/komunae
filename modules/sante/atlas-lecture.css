@@ -1,0 +1,12 @@
+/* Glissé par KOMUNÆ dans les pages de L'atlas des soins qu'il sert lui-même. */
+
+/* La page prend la hauteur de son contenu : c'est elle que le cadre du site épouse. */
+html, body { height: auto !important; min-height: 0 !important; }
+
+/* En lecture (« ?lecture ») : la feuille A4 seule, sans l'en-tête de l'Atlas, sans ses réglages, sans rien à cliquer dedans. */
+.lecture, .lecture body { overflow: visible !important; background: transparent !important; }
+.lecture body > header, .lecture .reglages, .lecture .oter, .lecture .mesure { display: none !important; }
+.lecture main.atelier { display: block !important; padding: 0 !important; }
+.lecture .feuille { box-sizing: border-box; width: 100%; max-width: 907px; margin: 0 auto; border: 1px solid #d9d6cc; border-radius: 6px; }
+@media (max-width: 640px) { .lecture .feuille { padding: 1.1em; font-size: 14.5px; } }
+@media print { .lecture .feuille { max-width: none; border: 0; } }

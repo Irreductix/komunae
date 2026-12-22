@@ -1,0 +1,17 @@
+.travaux { padding-block: var(--air) calc(var(--air) + 1rem); }
+.travaux section { margin-bottom: 2.2rem; }
+.travaux h2 { font-size: 1.3rem; }
+.travaux > .note { max-width: 62rem; margin: 0; }
+.avis-travaux { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 1rem; }
+.avis-t { padding: 1rem 1.2rem 1.1rem; border-radius: 12px; background: var(--voile); box-shadow: inset 7px 0 0 var(--nature); }
+.avis-t .etiquette { display: inline-block; margin: 0 0 .55rem; padding: .12em .65em; border-radius: 5px; background: var(--nature); color: var(--sur-nature, #fff); font: 600 .74rem/1.6 var(--mono); letter-spacing: .05em; text-transform: uppercase; }
+.avis-t h3 { margin: 0 0 .25rem; font-size: 1.12rem; }
+.avis-t p { margin: 0; }
+.avis-t .date + p { margin-top: .5rem; font-size: .96rem; }
+.nature-travaux { --nature: #a8470b; }
+.nature-route { --nature: #a8231c; }
+.nature-eau { --nature: #1b68ad; }
+.nature-electricite { --nature: #f2c81d; --sur-nature: #2b2300; }
+.nature-autre { --nature: var(--commune); }
+.travaux-une { padding-top: var(--air); }
+main > .travaux-une:last-child { margin-bottom: calc(var(--air) + 1rem); }

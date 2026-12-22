@@ -1,0 +1,57 @@
+/* Thème « Onglets » : un en-tête de couleur avec la recherche, le menu en grands onglets arrondis, les accès rapides sur une bande claire. */
+.t-onglets { --cran: 0px; }
+.t-onglets .tete { --sol: var(--commune); --sol-3: var(--nuit); --sur-sol: #fff; --eclat: var(--vive); }
+.tete-chercher { display: flex; flex: 0 1 22rem; border-radius: 999px; background: #fff; }
+.tete-chercher input { flex: 1; min-width: 0; padding: .55rem 1.1rem; border: 0; background: none; color: #14171c; }
+.tete-chercher button { margin: .22rem; padding: .4rem 1rem; border-radius: 999px; background: var(--vive); color: var(--nuit); font-size: .9rem; box-shadow: none; }
+@media (min-width: 56.01rem) {
+  .t-onglets .tete > .large { padding-bottom: 0; }
+  /* le menu : de grands onglets blancs, accrochés au bas de l'en-tête, arrondis aux deux bouts */
+  .t-onglets #menu { order: 5; flex: 1 0 100%; margin-top: .9rem; }
+  .t-onglets #menu ul { flex-wrap: nowrap; gap: 0; }
+  .t-onglets #menu li { flex: 1 1 0; display: flex; min-width: 0; }
+  .t-onglets #menu a { flex: 1; display: flex; align-items: center; justify-content: center; padding: .95rem .8rem; background: #fff; color: #14171c; text-align: center; font-weight: 650; line-height: 1.2; transition: background .15s; }
+  .t-onglets #menu li + li a { border-left: 1px solid var(--trait); }
+  .t-onglets #menu li:first-child a { border-radius: 2.6rem 0 0 0; }
+  .t-onglets #menu li:last-child a { border-radius: 0 2.6rem 0 0; }
+  .t-onglets #menu a:hover, .t-onglets #menu a[aria-current] { background: var(--vive); color: var(--nuit); }
+  .t-onglets #menu a[aria-current]::after { display: none; }
+  html:is(.c-t2, .c-t3) .t-onglets #menu ul { flex-wrap: wrap; }
+  html:is(.c-t2, .c-t3) .t-onglets #menu li { flex: 1 1 auto; }
+  html:is(.c-t2, .c-t3) .t-onglets #menu li a { border-radius: 0; }
+  /* l'en-tête réduit, quand la mairie le garde visible au défilement */
+  html.js body.t-onglets.e-suit .tete.reduite .tete-chercher { display: none; }
+  html.js body.t-onglets.e-suit .tete.reduite #menu { margin-top: .3rem; }
+  html.js body.t-onglets.e-suit .tete.reduite #menu a { padding-block: .5rem; font-size: .94rem; }
+  html.js body.t-onglets.e-suit .tete.reduite #menu li:first-child a { border-radius: 1.3rem 0 0 0; }
+  html.js body.t-onglets.e-suit .tete.reduite #menu li:last-child a { border-radius: 0 1.3rem 0 0; }
+}
+@media (max-width: 68rem) {
+  .tete-chercher { display: none; }
+}
+.entree-onglets { --sol: var(--commune); --sur-sol: #fff; --eclat: var(--vive); --doux: #fff; --sol-3: var(--nuit); background: var(--commune); color: #fff; }
+/* sur la couleur de la commune, la couleur vive ne se lit pas toujours : la suite des horaires reste en blanc */
+.entree-onglets .guichet .quand span { color: #fff; }
+.entree-onglets > .large { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 2rem var(--colonne, 4rem); align-items: center; padding-block: clamp(2.2rem, 4vw, 4.4rem); }
+.entree-onglets > .large:not(:has(.onglets-photo)) { grid-template-columns: minmax(0, 1fr); }
+.entree-onglets .court { font-size: clamp(3rem, 5.4vw, 6rem); }
+.entree-onglets .moyen { font-size: clamp(2.3rem, 4vw, 4.6rem); }
+.entree-onglets .long { font-size: clamp(1.8rem, 3vw, 3.4rem); line-height: 1.02; }
+.entree-onglets .btn { border-radius: 999px; background: #fff; color: var(--commune); box-shadow: none; }
+.entree-onglets .creux { background: none; color: #fff; border-color: #fff; }
+.onglets-photo img { display: block; width: 100%; height: clamp(16rem, 26vw, 28rem); object-fit: cover; border-radius: 3.2rem 0 3.2rem 0; }
+/* les accès rapides : des tuiles blanches à deux coins ronds, sur une bande claire */
+.rapides { padding-block: clamp(2.2rem, 3.6vw, 4rem); background: var(--voile); }
+.rapides h2 { margin: 0 0 1.6rem; text-align: center; font-size: clamp(1.6rem, 2.6vw, 2.8rem); }
+.rapides ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); gap: clamp(.7rem, 1vw, 1.1rem); margin: 0; padding: 0; list-style: none; }
+.rapides li { display: flex; }
+.rapides a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; min-height: 8.6rem; padding: 1.1rem 1rem; border-radius: 2.4rem 0 2.4rem 0; background: #fff; color: #14171c; text-align: center; text-decoration: none; font-weight: 650; font-size: 1.08rem; line-height: 1.2; transition: background .15s; }
+.rapides a:hover { background: var(--commune); color: #fff; }
+.rapides .ico { width: 2.5rem; height: 2.5rem; fill: var(--commune); transition: fill .15s; }
+.rapides a:hover .ico { fill: #fff; }
+.t-onglets main > .rapides + * { margin-top: clamp(1.6rem, 3vw, 3.2rem); }
+@media (max-width: 56rem) {
+  .entree-onglets > .large { grid-template-columns: minmax(0, 1fr); }
+  .rapides ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rapides a { min-height: 6.6rem; font-size: .98rem; }
+}

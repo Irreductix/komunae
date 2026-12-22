@@ -1,0 +1,52 @@
+/* Thème « Sylve » : organique et paisible. Blanc naturel et écorce, lettres arrondies, contours irréguliers, lisière. */
+@font-face { font-family: "Nunito"; src: url(extension/theme-sylve/nunito.woff2?v=1) format("woff2"); font-weight: 300 900; font-display: swap; }
+
+.t-sylve { --cran: 0px; --clair: #f8f6ee; --ecorce: #e9e1cd; --voile: #efe9d9; --filet: #d9cfb4; --rond: "Nunito", "Mona Sans", sans-serif; background: var(--clair); font-family: var(--rond); }
+.t-sylve .tete { --sol: var(--clair); --sol-3: var(--filet); --sur-sol: var(--encre); --eclat: var(--commune); --sol-colle: var(--clair); }
+.t-sylve :is(h1, h2, h3), .t-sylve .marque { font-family: var(--rond); font-stretch: 100%; font-weight: 800; letter-spacing: -.008em; }
+.t-sylve :is(button, .btn, input, textarea, select) { font-family: var(--rond); }
+/* la rubrique en cours est posée sur une tache de mousse, pas soulignée */
+.t-sylve #menu a { padding: .45rem .8rem; background: none; font-weight: 700; border-radius: 44% 56% 52% 48% / 62% 48% 52% 38%; transition: background .2s; }
+.t-sylve #menu a:hover, .t-sylve #menu a[aria-current] { background: color-mix(in srgb, var(--vive) 46%, var(--clair)); }
+.t-sylve #menu a[aria-current]::after { display: none; }
+.t-sylve #menu ul { gap: .2rem .5rem; }
+.entree-sylve { --sol: var(--clair); --sur-sol: var(--encre); --eclat: var(--commune); --doux: var(--gris); --sol-3: var(--filet); background: var(--clair); color: var(--encre); }
+.sylve-une { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 1.6rem clamp(1.6rem, 4vw, 5rem); align-items: center; padding-block: clamp(1.2rem, 3vw, 3.4rem) clamp(1rem, 2vw, 2.4rem); }
+.entree-sylve h1 { margin: 0 0 .5em; color: var(--nuit); line-height: 1; }
+.sylve-texte { container-type: inline-size; } /* le nom se mesure à sa case : il n'en sort jamais */
+.entree-sylve .court { font-size: min(clamp(3.8rem, 8vw, 8.6rem), calc(100cqi / var(--mot) / 0.7)); }
+.entree-sylve .moyen { font-size: min(clamp(2.8rem, 5.4vw, 5.8rem), calc(100cqi / var(--mot) / 0.7)); }
+.entree-sylve .long { font-size: min(clamp(2rem, 3.6vw, 3.8rem), calc(100cqi / var(--mot) / 0.7)); }
+.entree-sylve .btn { border-radius: 26px 14px 24px 16px / 16px 24px 14px 26px; padding-inline: 1.5rem; background: var(--nuit); color: #fff; box-shadow: none; }
+.entree-sylve .creux { background: var(--ecorce); color: var(--encre); border: 0; border-radius: 14px 26px 16px 24px / 24px 16px 26px 14px; }
+/* la clairière : la photo au contour irrégulier, sur deux taches de couleur décalées */
+.sylve-clairiere { position: relative; z-index: 0; aspect-ratio: 6 / 5; margin: .8rem .4rem; }
+.sylve-clairiere::before, .sylve-clairiere::after { content: ""; position: absolute; z-index: -1; inset: 0; }
+.sylve-clairiere::before { background: var(--vive); border-radius: 40% 60% 66% 34% / 52% 42% 58% 48%; transform: translate(-4%, 5%) rotate(-4deg); }
+.sylve-clairiere::after { background: var(--commune); border-radius: 62% 38% 34% 66% / 38% 58% 42% 62%; transform: translate(4%, -4%) rotate(3deg); }
+.sylve-vue { width: 100%; height: 100%; overflow: hidden; border-radius: 56% 44% 40% 60% / 48% 56% 44% 52%; background: var(--ecorce); }
+.sylve-vue picture img, .sylve-vue > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sylve-clairiere.vide .sylve-vue { display: grid; place-items: center; }
+.sylve-clairiere.vide .sylve-vue img { width: 34%; height: auto; object-fit: contain; }
+/* la lisière, puis le sentier des services sur fond profond */
+.sylve-lisiere { display: block; width: 100%; max-width: none; height: clamp(2.2rem, 4.6vw, 4.4rem); fill: var(--nuit); margin-bottom: -1px; }
+.sylve-sentier { background: var(--nuit); color: #fff; padding-block: .6rem clamp(2rem, 4vw, 4rem); }
+.sylve-sentier h2 { margin: 0 0 1.4rem; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.3rem); }
+.sylve-sentier ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .9rem 1.4rem; margin: 0; padding: 0; list-style: none; }
+.sylve-sentier a { display: flex; align-items: center; gap: .9rem; color: #fff; font-weight: 700; line-height: 1.25; text-decoration: none; }
+.sylve-sentier .ico { flex: none; box-sizing: border-box; width: 3.6rem; height: 3.6rem; padding: .95rem; background: var(--vive); fill: var(--nuit); border-radius: 54% 46% 38% 62% / 46% 54% 46% 54%; transition: border-radius .3s; }
+.sylve-sentier li:nth-child(3n+2) .ico { border-radius: 40% 60% 62% 38% / 56% 40% 60% 44%; background: var(--ecorce); }
+.sylve-sentier li:nth-child(3n) .ico { border-radius: 62% 38% 46% 54% / 40% 62% 38% 60%; }
+.sylve-sentier a:hover .ico { border-radius: 50%; }
+.sylve-sentier a:hover span { text-decoration: underline; text-underline-offset: .25em; }
+.entree-sylve .sylve-sentier :focus-visible { outline-color: var(--vive); }
+.t-sylve :is(.tetiere, .village) { background: none; }
+.t-sylve :is(.tetiere h2, .village h2, .prochains h2)::after { content: ""; display: block; width: 3.6rem; height: .7rem; margin-top: .5rem; background: var(--vive); border-radius: 60% 40% 52% 48% / 58% 62% 38% 42%; }
+.t-sylve .a-la-une .vue { border-radius: 3rem 1rem 3.4rem 1.4rem / 1.4rem 3rem 1rem 2.6rem; overflow: hidden; box-shadow: none; }
+.t-sylve .autres .vue { border-radius: 46% 54% 40% 60% / 54% 44% 56% 46%; overflow: hidden; box-shadow: none; }
+.t-sylve .prochains { background: var(--ecorce); border-radius: 2rem .8rem 2.4rem 1rem; }
+.t-sylve .signaler { border-radius: 1rem 2.4rem .8rem 2rem; }
+@media (max-width: 56rem) {
+  .sylve-une { grid-template-columns: minmax(0, 1fr); }
+  .sylve-clairiere { order: -1; margin-inline: 1rem; }
+}

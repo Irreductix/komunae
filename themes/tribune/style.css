@@ -1,0 +1,34 @@
+/* Thème « Tribune » : une barre de liens utiles, un menu en capitales, un panneau de couleur posé sur la photo, les services « en un clic ». */
+.t-tribune .tete { --sol: #fff; --sol-3: var(--trait); --sur-sol: var(--encre); --eclat: var(--commune); }
+.t-tribune .tete > .large { padding-top: 0; }
+/* la barre des liens utiles : tout en haut, sur toute la largeur */
+.tete-utiles { order: -1; flex: 1 0 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .2rem 1.8rem; margin: 0 0 .5rem; padding: .5rem 0; list-style: none; background: var(--voile); box-shadow: 0 0 0 100vmax var(--voile); clip-path: inset(0 -100vmax); font: 500 .76rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.tete-utiles a { color: var(--encre); text-decoration: none; }
+.tete-utiles a:hover { text-decoration: underline; }
+html.js body.t-tribune.e-suit .tete.reduite .tete-utiles { display: none; } /* l'en-tête réduit, quand la mairie le garde visible au défilement */
+.t-tribune #menu a { text-transform: uppercase; font-weight: 800; letter-spacing: .01em; color: var(--commune); }
+.entree-tribune { position: relative; display: flex; align-items: center; min-height: clamp(22rem, 36vw, 36rem); --sol: var(--commune); --sur-sol: #fff; --eclat: #fff; --doux: #fff; --sol-3: var(--nuit); background: var(--nuit); color: #fff; overflow: hidden; }
+.entree-tribune .fond-une { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tribune-panneau { position: relative; z-index: 2; width: min(100%, 38rem); margin-block: clamp(1.6rem, 4vw, 4.5rem); padding: clamp(1.6rem, 3vw, 3rem) clamp(1.4rem, 3vw, 3rem) clamp(1.4rem, 2.6vw, 2.6rem) var(--marge); background: var(--commune); }
+.entree-tribune:has(.fond-une) .tribune-panneau { background: color-mix(in srgb, var(--commune) 90%, transparent); }
+.entree-tribune h1 { text-transform: uppercase; }
+.entree-tribune .court { font-size: min(clamp(2.6rem, 4.6vw, 5rem), calc(66vw / var(--mot, 6) / 0.7)); }
+.entree-tribune .moyen { font-size: min(clamp(2.1rem, 3.6vw, 4rem), calc(66vw / var(--mot, 6) / 0.7)); }
+.entree-tribune .long { font-size: min(clamp(1.6rem, 2.7vw, 3rem), calc(66vw / var(--mot, 6) / 0.7)); line-height: 1.02; }
+.entree-tribune .guichet .quand span { color: #fff; }
+.entree-tribune .gestes { margin-bottom: 0; }
+/* la bande « En un clic » : les services, en tuiles claires sur la couleur de la commune */
+.en-un-clic { padding-block: clamp(2rem, 3.4vw, 3.6rem); background: var(--commune); color: #fff; }
+.en-un-clic h2 { margin: 0 0 1.4rem; color: #fff; text-transform: uppercase; font-size: clamp(1.5rem, 2.4vw, 2.5rem); }
+.en-un-clic ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: clamp(.7rem, 1vw, 1.1rem); margin: 0; padding: 0; list-style: none; }
+.en-un-clic li { display: flex; }
+.en-un-clic a { flex: 1; display: flex; align-items: center; gap: .9rem; min-height: 4.6rem; padding: .9rem 1.1rem; border: 1.5px solid rgba(255, 255, 255, .55); background: rgba(255, 255, 255, .1); color: #fff; text-decoration: none; text-transform: uppercase; font-weight: 800; font-size: .95rem; line-height: 1.2; transition: background .15s; }
+.en-un-clic a:hover { background: #fff; color: var(--commune); }
+.en-un-clic .ico { flex: none; width: 1.9rem; height: 1.9rem; fill: currentColor; }
+.en-un-clic :focus-visible { outline-color: #fff; }
+.t-tribune main > .en-un-clic + * { margin-top: clamp(1.6rem, 3vw, 3.2rem); }
+@media (max-width: 56rem) {
+  .tete-utiles { justify-content: flex-start; }
+  .tribune-panneau { width: 100%; margin-block: 0; padding-inline: var(--marge); }
+  .entree-tribune { align-items: flex-end; min-height: 26rem; }
+}

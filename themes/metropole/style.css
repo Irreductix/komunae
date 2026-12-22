@@ -1,0 +1,60 @@
+/* Thème « Métropole » : une signalétique de ville. Béton clair, filets noirs, angles droits, titres massifs, ombres nettes. */
+.t-metropole { --cran: 0px; --noir: #17191e; --beton: #eceef1; --voile: #e2e5ea; --filet: #b9bfc9; background: var(--beton); }
+.t-metropole .tete { --sol: #fff; --sol-3: var(--noir); --sur-sol: var(--noir); --eclat: var(--commune); --sol-colle: #fff; border-bottom: 3px solid var(--noir); }
+.t-metropole :is(h1, h2, h3), .t-metropole .marque { font-stretch: 125%; font-weight: 900; letter-spacing: -.035em; text-transform: uppercase; }
+@media (min-width: 56.01rem) {
+  .t-metropole #menu ul { gap: 0; border: 2px solid var(--noir); }
+  .t-metropole #menu li + li { border-left: 2px solid var(--noir); }
+  .t-metropole #menu a { padding: .55rem .95rem; background: none; font-weight: 700; }
+  .t-metropole #menu a:hover, .t-metropole #menu a[aria-current] { background: var(--noir); color: #fff; }
+  .t-metropole #menu a[aria-current]::after { display: none; }
+}
+.entree-metropole { --sol: var(--beton); --sur-sol: var(--noir); --eclat: var(--commune); --doux: var(--gris); --sol-3: var(--noir); background: var(--beton); color: var(--noir); }
+.entree-metropole > .large { padding-block: clamp(1rem, 2.4vw, 2.4rem); }
+/* la grille : un fond noir et des cases, les filets sont les jours entre les cases */
+.metro-grille { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); grid-template-rows: auto auto; gap: 3px; padding: 3px; background: var(--noir); }
+.metro-nom { grid-column: 1 / -1; padding: clamp(.6rem, 1.6vw, 1.6rem) clamp(.8rem, 1.8vw, 1.8rem) clamp(.8rem, 2vw, 2rem); background: #fff; }
+.entree-metropole h1 { margin: 0; line-height: .86; letter-spacing: -.055em; }
+.metro-nom { container-type: inline-size; } /* le nom se mesure à sa case : il n'en sort jamais */
+.entree-metropole .court { font-size: min(clamp(4rem, 20vw, 22rem), calc(100cqi / var(--mot) / 0.86)); }
+.entree-metropole .moyen { font-size: min(clamp(2.6rem, 11vw, 12rem), calc(100cqi / var(--mot) / 0.86)); }
+.entree-metropole .long { font-size: min(clamp(1.9rem, 6.2vw, 6.8rem), calc(100cqi / var(--mot) / 0.86)); line-height: .92; }
+.metro-vue { min-height: clamp(14rem, 30vw, 32rem); background: #fff; }
+.metro-vue picture img, .metro-vue > img, .metro-formes { display: block; width: 100%; height: 100%; object-fit: cover; }
+.metro-vue picture img, .metro-vue > img { position: relative; }
+.metro-formes .f1 { fill: var(--noir); }
+.metro-formes .f2 { fill: var(--commune); }
+.metro-formes .f3 { fill: var(--vive); }
+.metro-formes .f4 { fill: var(--filet); }
+.metro-guichet { --bord: clamp(.9rem, 1.8vw, 1.8rem); padding: var(--bord); background: #fff; }
+.metro-guichet .guichet .quand { margin: calc(-1 * var(--bord)) calc(-1 * var(--bord)) var(--bord); padding: 1.2rem var(--bord); background: var(--commune); color: #fff; }
+.metro-guichet .guichet .quand span { color: #fff; }
+.metro-guichet .gestes { margin-bottom: 0; }
+.entree-metropole .btn { border-radius: 0; background: var(--noir); color: #fff; border: 2px solid var(--noir); box-shadow: 4px 4px 0 var(--commune); text-transform: uppercase; font-weight: 800; transition: transform .1s, box-shadow .1s; }
+.entree-metropole .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--commune); }
+.entree-metropole .creux { background: #fff; color: var(--noir); }
+/* les panneaux : numérotés, un filet partagé, une flèche */
+.panneaux-metro { padding-block: .4rem clamp(1.2rem, 2.4vw, 2.6rem); }
+.panneaux-metro h2, .t-metropole :is(.tetiere h2, .village h2, .prochains h2) { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.6rem); }
+.panneaux-metro h2 { margin: 0 0 1rem; }
+.panneaux-metro ul { counter-reset: panneau; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); margin: 0; padding: 3px 0 0 3px; list-style: none; }
+.panneaux-metro li { counter-increment: panneau; display: flex; margin: -3px 0 0 -3px; }
+@media (min-width: 72rem) {
+  .panneaux-metro ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.panneaux-metro a { position: relative; flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 1.4rem .8rem; min-height: 10rem; padding: 1rem 1.1rem; border: 3px solid var(--noir); background: #fff; color: var(--noir); text-decoration: none; text-transform: uppercase; font-weight: 800; font-stretch: 108%; line-height: 1.15; transition: background .12s, color .12s; }
+.panneaux-metro a::before { content: counter(panneau, decimal-leading-zero); justify-self: start; font: 700 1rem/1 var(--mono); }
+.panneaux-metro .ico { justify-self: end; width: 2rem; height: 2rem; fill: var(--commune); }
+.panneaux-metro span { grid-column: 1 / -1; align-self: end; padding-right: 2.2rem; font-size: 1.08rem; }
+.panneaux-metro a::after { content: ""; position: absolute; right: 1rem; bottom: 1.1rem; width: 1.2rem; height: 1.2rem; background: currentColor; clip-path: polygon(0 40%, 62% 40%, 36% 12%, 50% 0, 100% 50%, 50% 100%, 36% 88%, 62% 60%, 0 60%); }
+.panneaux-metro a:hover { background: var(--commune); color: #fff; }
+.panneaux-metro a:hover .ico { fill: #fff; }
+.t-metropole :is(.tetiere, .village) { background: none; border-top: 8px solid var(--noir); }
+.t-metropole :is(.prochains, .signaler, .vue) { border-radius: 0; box-shadow: none; }
+.t-metropole .prochains { background: #fff; border: 3px solid var(--noir); }
+.t-metropole .signaler { --sol: var(--noir); --doux: #d5d9e0; }
+.t-metropole .vue { border: 3px solid var(--noir); }
+@media (max-width: 56rem) {
+  .metro-grille { grid-template-columns: minmax(0, 1fr); }
+  .entree-metropole .court { font-size: min(clamp(3.6rem, 24vw, 8rem), calc(100cqi / var(--mot) / 0.86)); }
+}

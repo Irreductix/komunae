@@ -1,0 +1,34 @@
+/* Thème « Arche » : la photo sous une grande courbe, des cartes et des boutons tout en rondeur. Fond clair, quelle que soit l'ambiance. */
+.t-arche { --cran: 0px; }
+.t-arche .tete { --sol: #fff; --sol-3: var(--trait); --sur-sol: var(--encre); --eclat: var(--commune); border-top: .45rem solid var(--commune); }
+.t-arche #menu a { text-transform: uppercase; font-weight: 700; letter-spacing: .02em; }
+.t-arche :is(.btn, button) { border-radius: 999px; }
+.entree-arche { --sol: #fff; --sur-sol: var(--encre); --eclat: var(--commune); --doux: var(--gris); --sol-3: var(--trait); background: #fff; color: var(--encre); }
+.arche-photo { height: clamp(15rem, 32vw, 34rem); overflow: hidden; border-radius: 0 0 50% 50% / 0 0 clamp(2.4rem, 7vw, 7.5rem) clamp(2.4rem, 7vw, 7.5rem); background: linear-gradient(120deg, var(--commune), var(--nuit)); }
+.arche-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* le nom et le guichet, dans une carte qui chevauche le bas de la photo */
+.arche-carte { position: relative; z-index: 2; width: min(100% - 2 * var(--marge), 46rem); margin: clamp(-6rem, -7vw, -3rem) auto 0; padding: clamp(1.3rem, 2.2vw, 2.2rem) clamp(1.3rem, 2.6vw, 2.6rem) clamp(1.1rem, 1.8vw, 1.8rem); border-radius: 26px; background: #fff; box-shadow: 0 14px 44px rgba(20, 23, 28, .16); text-align: center; }
+.entree-arche h1 { text-transform: uppercase; letter-spacing: -.01em; font-stretch: 105%; }
+.entree-arche .court { font-size: clamp(2.3rem, 4vw, 4.2rem); }
+.entree-arche .moyen { font-size: clamp(1.9rem, 3.2vw, 3.4rem); }
+.entree-arche .long { font-size: clamp(1.5rem, 2.5vw, 2.7rem); line-height: 1.05; }
+.entree-arche h1::after { content: ""; display: block; width: 3.6rem; height: .42rem; margin: .55rem auto 0; border-radius: 99px; background: linear-gradient(90deg, var(--vive-2), var(--commune)); }
+.entree-arche .guichet { margin-bottom: 1rem; }
+.entree-arche .gestes { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-bottom: 0; }
+.entree-arche .btn { background: var(--commune); color: #fff; box-shadow: none; }
+.entree-arche .creux { background: none; color: var(--commune); border-color: var(--commune); }
+/* les accès directs : des tuiles rondes, le pictogramme au-dessus du nom */
+.acces-directs { padding-block: clamp(2.2rem, 3.6vw, 4rem) clamp(1rem, 2vw, 2rem); text-align: center; }
+.acces-directs h2 { margin: 0 0 1.8rem; text-transform: uppercase; font-size: clamp(1.5rem, 2.4vw, 2.5rem); }
+.acces-directs h2::after { content: ""; display: block; width: 3.6rem; height: .42rem; margin: .55rem auto 0; border-radius: 99px; background: linear-gradient(90deg, var(--vive-2), var(--commune)); }
+.acces-directs ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: clamp(.8rem, 1.2vw, 1.4rem); margin: 0; padding: 0; list-style: none; }
+.acces-directs li { display: flex; }
+.acces-directs a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem; min-height: 9.4rem; padding: 1.2rem .9rem; border-radius: 22px; background: #fff; color: var(--commune); text-decoration: none; font-weight: 700; line-height: 1.25; box-shadow: 0 6px 24px rgba(20, 23, 28, .1); transition: transform .18s, box-shadow .18s; }
+.acces-directs a:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(20, 23, 28, .16); }
+.acces-directs .ico { width: 2.7rem; height: 2.7rem; fill: var(--commune); }
+.t-arche .titre-page { border-radius: 0 0 50% 50% / 0 0 1.6rem 1.6rem; }
+@media (max-width: 56rem) {
+  .acces-directs ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .acces-directs a { min-height: 7.4rem; gap: .6rem; font-size: .95rem; }
+  .acces-directs .ico { width: 2.1rem; height: 2.1rem; }
+}

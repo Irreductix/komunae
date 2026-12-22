@@ -1,0 +1,4 @@
+.v-sylve { background: #f8f6ee; box-shadow: inset 0 0 0 1px var(--filet); }
+.v-sylve i:nth-child(1) { left: 8%; top: 20%; width: 34%; height: .8rem; background: var(--nuit); border-radius: 99px; }
+.v-sylve i:nth-child(2) { right: 8%; top: 8%; width: 40%; height: 56%; background: linear-gradient(200deg, var(--vive), var(--commune)); border-radius: 56% 44% 40% 60% / 48% 56% 44% 52%; }
+.v-sylve i:nth-child(3) { left: 0; bottom: 0; width: 100%; height: 30%; background: var(--nuit); border-radius: 46% 54% 0 0 / 34% 40% 0 0; }

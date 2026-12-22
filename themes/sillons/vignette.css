@@ -1,0 +1,4 @@
+.v-sillons { background: #faf5e7; box-shadow: inset 0 0 0 1px var(--filet); }
+.v-sillons i:nth-child(1) { left: 8%; top: 12%; width: 46%; height: .8rem; background: #4a3724; }
+.v-sillons i:nth-child(2) { left: 8%; top: 36%; width: 84%; height: 34%; background: linear-gradient(200deg, var(--vive), var(--commune)); border: 2px solid #faf5e7; box-shadow: 0 0 0 1px #4a3724; z-index: 1; }
+.v-sillons i:nth-child(3) { left: 0; bottom: 0; width: 100%; height: 36%; background: repeating-conic-gradient(from -84deg at 66% -40%, color-mix(in srgb, var(--vive) 80%, #4a3724) 0 4deg, color-mix(in srgb, var(--commune) 82%, #4a3724) 4deg 8deg, color-mix(in srgb, var(--vive) 42%, #faf5e7) 8deg 12deg); }

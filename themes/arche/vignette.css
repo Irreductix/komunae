@@ -1,0 +1,4 @@
+.v-arche { background: #fff; box-shadow: inset 0 0 0 1px var(--filet); }
+.v-arche i:nth-child(1) { inset: 0 0 auto; height: 52%; background: linear-gradient(120deg, var(--commune), var(--nuit)); border-radius: 0 0 50% 50% / 0 0 1.1rem 1.1rem; }
+.v-arche i:nth-child(2) { left: 28%; top: 36%; width: 44%; height: 1.5rem; background: #fff; border-radius: 9px; box-shadow: 0 3px 10px rgba(20, 23, 28, .22); }
+.v-arche i:nth-child(3) { left: 14%; bottom: 8%; width: 1.4rem; height: 1.15rem; background: var(--voile); border-radius: 6px; box-shadow: 1.9rem 0 0 var(--voile), 3.8rem 0 0 var(--voile), 5.7rem 0 0 var(--voile); }

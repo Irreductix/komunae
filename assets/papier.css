@@ -1,0 +1,39 @@
+/* Affiche pour le panneau d'affichage et contrat de location, au format A4. */
+
+@font-face { font-family: "Mona Sans"; src: url(mona-sans.woff2?v=1) format("woff2"); font-weight: 200 900; font-stretch: 75% 125%; font-display: swap; }
+
+@page { size: A4; margin: 0; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--voile); color: #111; font: 400 11.5pt/1.5 "Mona Sans", "Segoe UI", Arial, sans-serif; overflow-wrap: break-word; }
+.gestes-papier { text-align: center; padding: 1rem; margin: 0; }
+.gestes-papier button { font: inherit; font-weight: 700; padding: .75rem 1.5rem; border: 0; border-radius: 12px; background: var(--nuit); color: #fff; cursor: pointer; margin-right: 1rem; }
+article { width: 210mm; max-width: 100%; min-height: 297mm; margin: 0 auto 2rem; padding: 16mm; background: #fff; display: flex; flex-direction: column; }
+article > * { flex: none; }
+img { max-width: 100%; height: auto; display: block; }
+picture { display: contents; } /* la balise qui propose plusieurs tailles d'une photo ne prend aucune place : seule l'image compte */
+h1, h2 { font-stretch: 112%; letter-spacing: -.018em; line-height: 1.12; margin: 0 0 .5em; }
+p, ul { margin: 0 0 .7em; }
+.blason { height: 24mm; width: auto; }
+.commune { margin: 0; font-size: 34pt; font-stretch: 118%; font-weight: 800; letter-spacing: -.035em; line-height: 1; }
+article > header { display: flex; align-items: center; gap: 7mm; margin-bottom: 10mm; }
+
+.affiche h1 { font-size: 36pt; }
+.affiche .quand { font-size: 23pt; font-weight: 700; line-height: 1.25; color: var(--commune); }
+.affiche .texte { font-size: 17pt; }
+.affiche .pleine { width: 100%; max-height: 95mm; object-fit: cover; border-radius: 5mm; margin-bottom: 7mm; }
+.affiche footer { margin-top: auto; padding-top: 4mm; border-top: .4mm solid #111; font-size: 11pt; }
+
+.contrat h1 { font-size: 19pt; }
+.contrat h2 { font-size: 12.5pt; margin-top: .7em; }
+.contrat > article > header { margin-bottom: 5mm; }
+.contrat .blason { height: 17mm; }
+.contrat header p { margin: 0; }
+.cadre { border: .4mm solid #111; padding: 3mm 4mm 2mm; }
+.lieux { width: 100%; border-collapse: collapse; margin-bottom: 1em; }
+.lieux th, .lieux td { border: .3mm solid #111; padding: 2mm; text-align: left; }
+.lieux tbody td { height: 12mm; }
+.signatures { display: flex; gap: 10mm; }
+.signatures p { flex: 1; min-height: 24mm; border-top: .3mm solid #111; padding-top: 2mm; }
+
+@media (max-width: 40rem) { article { padding: 6mm; } article > header { flex-wrap: wrap; } .affiche h1 { font-size: 24pt; } .commune { font-size: 22pt; } .lieux { font-size: 9pt; } }
+@media print { body { background: #fff; } .gestes-papier { display: none; } article { margin: 0; width: auto; } }

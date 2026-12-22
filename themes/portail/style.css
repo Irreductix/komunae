@@ -1,0 +1,49 @@
+.t-portail .tete { --sol: #fff; --sol-3: var(--trait); --sur-sol: var(--encre); --eclat: var(--commune); border-bottom: 1.5px solid var(--filet); }
+.t-portail .tete > .large { padding-block: .6rem; }
+.t-portail #menu { margin-left: auto; }
+.tete-recherche { display: flex; gap: .4rem; }
+.tete-recherche input { width: 13.5rem; padding: .45rem .8rem; border: 1.5px solid var(--trait); border-radius: 9px; background: var(--voile); }
+.tete-recherche button { --cran: 3px; padding: .45rem .9rem; font-size: .92rem; }
+.t-portail:has(.entree-portail) .tete-recherche { display: none; }
+@media (min-width: 56.01rem) {
+  .t-portail #menu li:has(a[href$="recherche"]) { display: none; }
+}
+@media (max-width: 68rem) {
+  .tete-recherche { display: none; }
+  .t-portail #menu li:has(a[href$="recherche"]) { display: block; }
+}
+.entree-portail > .large { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(19rem, 1fr); gap: 2rem var(--colonne); align-items: end; padding-block: clamp(2.2rem, 3.6vw, 4rem) clamp(5.4rem, 6.4vw, 7rem); }
+.entree-portail .court { font-size: clamp(3.2rem, 6vw, 6.8rem); }
+.entree-portail .moyen { font-size: clamp(2.5rem, 4.3vw, 5rem); }
+.entree-portail .long { font-size: clamp(1.9rem, 3.2vw, 3.8rem); line-height: 1; }
+.chercher-une label { display: block; margin-bottom: .65rem; font-stretch: 112%; font-weight: 650; font-size: clamp(1.15rem, 1rem + .5vw, 1.5rem); }
+.chercher-une div { display: flex; gap: .7rem; max-width: 48rem; }
+.chercher-une input { flex: 1; min-width: 0; padding: .9rem 1.15rem; border: 0; border-radius: 12px; background: #fff; color: #14171c; font-size: 1.1rem; box-shadow: 0 var(--cran) 0 var(--sol-3); margin-bottom: var(--cran); }
+.chercher-une button { padding-inline: 1.6rem; background: var(--vive); color: var(--nuit); box-shadow: 0 var(--cran) 0 var(--vive-3); }
+.chercher-une button:hover { box-shadow: 0 calc(var(--cran) - 2px) 0 var(--vive-3); }
+.chercher-une button:active { box-shadow: 0 0 0 var(--vive-3); }
+.carte-guichet { padding: 1.3rem 1.4rem 1.15rem; border-radius: 14px; background: var(--sol-2); }
+.carte-guichet .guichet { margin-bottom: 1.1rem; }
+.services { position: relative; z-index: 3; margin-top: -3.6rem; }
+.services ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.4rem), 1fr)); gap: clamp(.65rem, .85vw, 1rem); }
+.services li { display: flex; }
+.services a { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1.2rem; min-height: 8.6rem; padding: 1.1rem 1.1rem 1rem; border-radius: 12px; background: #fff; color: var(--encre); text-decoration: none; font-stretch: 108%; font-weight: 700; font-size: 1.02rem; line-height: 1.2; box-shadow: 0 0 0 1.5px var(--trait), 0 7px 0 var(--trait); transition: transform .1s, box-shadow .1s; }
+.services .ico { width: 2.2rem; height: 2.2rem; fill: var(--commune); transition: transform .2s var(--file); }
+.services a:hover { transform: translateY(3px); box-shadow: 0 0 0 1.5px var(--commune), 0 4px 0 var(--commune); }
+.services a:hover .ico { transform: translateY(-2px); }
+.services a:active { transform: translateY(7px); box-shadow: 0 0 0 1.5px var(--commune), 0 0 0 var(--commune); }
+.services a:focus-visible { outline: 3px solid var(--commune); outline-offset: 3px; border-radius: 12px; }
+.t-portail .titre-page > .large { padding-block: .6rem clamp(1.3rem, 1.8vw, 2rem); }
+@media (max-width: 68rem) {
+  .entree-portail > .large { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+}
+@media (max-width: 56rem) {
+  .entree-portail .court { font-size: clamp(3rem, 17vw, 6rem); }
+  .entree-portail .moyen { font-size: clamp(2.2rem, 10.6vw, 4.6rem); }
+  .entree-portail .long { font-size: clamp(1.75rem, 7.4vw, 3.6rem); }
+  .chercher-une div { flex-wrap: wrap; }
+  .chercher-une input { flex-basis: 100%; }
+  .services ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* sur téléphone, deux tuiles de front : la liste reste courte */
+  .services a { min-height: 6.4rem; gap: .8rem; padding: .9rem .9rem .85rem; font-size: .96rem; }
+  .services .ico { width: 1.8rem; height: 1.8rem; }
+}

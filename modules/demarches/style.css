@@ -1,0 +1,5 @@
+.demarches { padding-block: var(--air) calc(var(--air) + 1rem); }
+.demarches .chapo { max-width: 58rem; font-size: 1.1rem; }
+.demarches section { margin-top: 2.2rem; padding-top: 1rem; background: linear-gradient(90deg, var(--vive-2) 4rem, transparent 4rem 4.4rem, var(--encre) 4.4rem) 0 0 / 100% 3px no-repeat; }
+.demarches h2 { font-size: 1.3rem; margin-bottom: .9rem; }
+.demarches > .note { margin: 2rem 0 0; }

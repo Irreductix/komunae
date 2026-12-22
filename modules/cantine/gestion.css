@@ -1,0 +1,6 @@
+.menus-g { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 1rem; margin-bottom: .8rem; }
+.menus-g p { margin-bottom: .8rem; min-width: 0; }
+.menus-g .sans-service textarea { border-style: dashed; background: var(--g-fond); }   /* un jour sans service se reconnaît à son champ, pas à un texte pâli */
+@media (max-width: 60rem) {
+  .menus-g { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); }
+}

@@ -1,0 +1,43 @@
+.t-ardoise { --cran: 0px; --sol: #fff; --sol-2: #efefec; --sol-3: #c9c9c4; --sur-sol: #111; --doux: #4d4d4a; --eclat: var(--commune); --encre: #111; --nuit: #111; --nuit-2: #1d1d1c; --nuit-3: #3a3a38; --voile: #f4f4f1; --filet: #dcdcd7; --gris: #55554f; --pale: #cfcfca; }
+.t-ardoise :is(h1, h2, h3) { font-stretch: 84%; letter-spacing: 0; }
+.t-ardoise .tete { border-bottom: 3px solid #111; }
+.t-ardoise .marque { font-stretch: 85%; text-transform: uppercase; letter-spacing: .04em; }
+.t-ardoise #menu a { font: 500 .8rem/1.4 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+.t-ardoise .une h1 { font-stretch: 75%; font-weight: 800; text-transform: uppercase; letter-spacing: -.012em; line-height: .86; margin-left: 0; }
+.t-ardoise .une .court { font-size: min(clamp(4.4rem, 10.5vw, 11.5rem), calc(82vw / var(--mot, 6) / 0.56)); }
+.t-ardoise .une .moyen { font-size: min(clamp(3.2rem, 6.6vw, 7.6rem), calc(82vw / var(--mot, 6) / 0.56)); }
+.t-ardoise .une .long { font-size: min(clamp(2.4rem, 4.6vw, 5.4rem), calc(82vw / var(--mot, 6) / 0.56)); }
+.t-ardoise .intitule h1 { font-stretch: 78%; text-transform: uppercase; letter-spacing: -.005em; }
+.t-ardoise :is(button, .btn), .t-ardoise .une .btn, .t-ardoise .signaler .btn, .t-ardoise .bouton-menu { border-radius: 0; box-shadow: none; margin-bottom: 0; background: #111; color: #fff; font: 600 .82rem/1.3 var(--mono); letter-spacing: .05em; text-transform: uppercase; padding: .85rem 1.3rem; }
+.t-ardoise :is(button, .btn):hover, .t-ardoise .une .btn:hover, .t-ardoise .signaler .btn:hover, .t-ardoise .bouton-menu:hover { transform: none; box-shadow: none; background: var(--commune); color: #fff; }
+.t-ardoise :is(button, .btn):active, .t-ardoise .une .btn:active, .t-ardoise .signaler .btn:active { transform: none; box-shadow: none; }
+.t-ardoise .une .creux { background: #fff; color: #111; border: 2px solid #111; padding-block: calc(.85rem - 2px); }
+.t-ardoise .une .creux:hover { background: #111; color: #fff; }
+.t-ardoise .acces a { background: #fff; color: #111; border: 2px solid #111; border-radius: 0; box-shadow: none; font-stretch: 84%; text-transform: uppercase; letter-spacing: .02em; font-size: .98rem; }
+.t-ardoise .acces a:hover { transform: none; box-shadow: none; background: var(--commune); border-color: var(--commune); color: #fff; }
+.t-ardoise .acces a:active { transform: none; box-shadow: none; }
+.t-ardoise .semaine ol { border: 2px solid #111; border-radius: 0; }
+.t-ardoise .semaine li { border-left: 2px solid #111; }
+.t-ardoise .semaine li:first-child { border-left: 0; }
+.t-ardoise :is(.semaine b, .agenda b) { font-stretch: 78%; letter-spacing: -.01em; }
+.t-ardoise .semaine .ce-jour { background: #111; }
+.t-ardoise .semaine .ce-jour, .t-ardoise .semaine .ce-jour a, .t-ardoise .semaine .ce-jour .heures { color: #fff; }
+.t-ardoise .ce-jour .ouvert { fill: var(--vive); }
+.t-ardoise .ce-jour .maintenant { fill: #fff; }
+.t-ardoise .ce-jour .piste, .t-ardoise .semaine .ce-jour:hover .piste { fill: #4a4a47; }
+.t-ardoise :is(.tetiere, .village, .fiches li) { background-image: linear-gradient(#111, #111); background-size: 100% 3px; }
+.t-ardoise .vue, .t-ardoise :is(li, a):hover .vue { border-radius: 0; box-shadow: none; transform: none; }
+.t-ardoise .prochains { background: none; border: 2px solid #111; border-radius: 0; }
+.t-ardoise .prochains.large { border: 0; }
+.t-ardoise .signaler { background: #111; color: #fff; border-radius: 0; }
+.t-ardoise .signaler p { color: #d6d6d1; }
+.t-ardoise .signaler .btn { background: #fff; color: #111; }
+.t-ardoise :is(input:not([type=radio], [type=checkbox]), textarea, select) { border-radius: 0; border: 2px solid #111; }
+.t-ardoise :is(.releve, .territoire::before) { border-radius: 0; }
+.t-ardoise .territoire::before { border-radius: 0; }
+.t-ardoise :is(.faute, .succes) { border-radius: 0; }
+@media (max-width: 56rem) {
+  .t-ardoise .une .court { font-size: min(clamp(4rem, 22vw, 8rem), calc(82vw / var(--mot, 6) / 0.56)); }
+  .t-ardoise .une .moyen { font-size: min(clamp(2.8rem, 13.5vw, 6rem), calc(82vw / var(--mot, 6) / 0.56)); }
+  .t-ardoise .une .long { font-size: min(clamp(2.1rem, 9vw, 4.4rem), calc(82vw / var(--mot, 6) / 0.56)); }
+}

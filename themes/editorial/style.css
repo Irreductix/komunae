@@ -1,0 +1,41 @@
+.t-editorial { --serif: "Fraunces", Georgia, "Times New Roman", serif; --cran: 0px; --papier: #fbf8f2; --sol: var(--papier); --sol-2: #efe8da; --sol-3: #d8cdb8; --sur-sol: var(--encre); --doux: var(--gris); --eclat: var(--commune); --voile: #f3eee3; background: var(--papier); }
+.t-editorial :is(h1, h2, h3) { font-family: var(--serif); font-stretch: 100%; font-weight: 600; letter-spacing: -.015em; }
+.t-editorial .tete { border-bottom: 1px solid var(--encre); box-shadow: 0 3px 0 var(--papier), 0 4px 0 var(--encre); margin-bottom: 4px; }
+.t-editorial .marque { font-family: var(--serif); font-stretch: 100%; font-size: 1.32rem; font-weight: 600; }
+.t-editorial #menu a { font-size: .8rem; font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+.t-editorial .une h1 { font-weight: 500; letter-spacing: -.035em; line-height: .92; }
+.t-editorial .une .court { font-size: min(clamp(4rem, 9.5vw, 10.5rem), calc(82vw / var(--mot, 6) / 0.62)); }
+.t-editorial .une .moyen { font-size: min(clamp(3rem, 6vw, 7rem), calc(82vw / var(--mot, 6) / 0.62)); }
+.t-editorial .une .long { font-size: min(clamp(2.2rem, 4.2vw, 4.8rem), calc(82vw / var(--mot, 6) / 0.62)); }
+.t-editorial .guichet .quand { font-family: var(--serif); font-stretch: 100%; font-size: clamp(1.2rem, 1.05rem + .5vw, 1.55rem); }
+.t-editorial .intitule h1 { font-weight: 500; font-stretch: 100%; letter-spacing: -.028em; }
+.t-editorial :is(button, .btn), .t-editorial .une .btn, .t-editorial .signaler .btn, .t-editorial .bouton-menu { border-radius: 999px; box-shadow: none; margin-bottom: 0; background: var(--encre); color: #fff; padding-inline: 1.4rem; }
+.t-editorial :is(button, .btn):hover, .t-editorial .une .btn:hover, .t-editorial .signaler .btn:hover, .t-editorial .bouton-menu:hover { transform: none; box-shadow: none; background: var(--commune); color: #fff; }
+.t-editorial :is(button, .btn):active, .t-editorial .une .btn:active, .t-editorial .signaler .btn:active { transform: none; box-shadow: none; }
+.t-editorial .une .creux { background: none; color: var(--encre); border: 1.5px solid var(--encre); }
+.t-editorial .acces a { background: #fff; color: var(--encre); border: 1px solid var(--encre); border-radius: 0; box-shadow: none; font-family: var(--serif); font-stretch: 100%; font-weight: 600; font-size: 1.1rem; }
+.t-editorial .acces a:hover { transform: none; box-shadow: none; background: var(--encre); color: #fff; }
+.t-editorial .acces a:active { transform: none; box-shadow: none; }
+.t-editorial .semaine ol { border: 0; border-block: 1px solid var(--encre); border-radius: 0; }
+.t-editorial .semaine li { border-left: 1px solid var(--sol-3); }
+.t-editorial .semaine li:first-child { border-left: 0; }
+.t-editorial :is(.semaine b, .agenda b) { font-family: var(--serif); font-stretch: 100%; font-weight: 500; letter-spacing: -.03em; }
+.t-editorial .semaine .ce-jour { background: var(--encre); }
+.t-editorial .semaine .ce-jour, .t-editorial .semaine .ce-jour a, .t-editorial .semaine .ce-jour .heures { color: #fff; }
+.t-editorial .ce-jour .ouvert { fill: var(--vive); }
+.t-editorial .ce-jour .maintenant { fill: #fff; }
+.t-editorial .ce-jour .piste, .t-editorial .semaine .ce-jour:hover .piste { fill: #55524b; }
+.t-editorial :is(.tetiere, .village, .fiches li) { background-image: linear-gradient(var(--encre), var(--encre)); background-size: 100% 1px; }
+.t-editorial .vue, .t-editorial :is(li, a):hover .vue { border-radius: 0; box-shadow: none; transform: none; }
+.t-editorial .prochains { background: none; border: 1px solid var(--encre); border-radius: 0; }
+.t-editorial .prochains.large { border: 0; }
+.t-editorial .signaler { background: var(--encre); color: #fff; border-radius: 0; }
+.t-editorial .signaler p { color: #ddd7cb; }
+.t-editorial .signaler .btn { background: #fff; color: var(--encre); }
+.t-editorial :is(input:not([type=radio], [type=checkbox]), textarea, select) { border-radius: 4px; }
+.t-editorial .releve { border-radius: 0; }
+@media (max-width: 56rem) {
+  .t-editorial .une .court { font-size: min(clamp(3.6rem, 20vw, 7.4rem), calc(82vw / var(--mot, 6) / 0.62)); }
+  .t-editorial .une .moyen { font-size: min(clamp(2.5rem, 12vw, 5.4rem), calc(82vw / var(--mot, 6) / 0.62)); }
+  .t-editorial .une .long { font-size: min(clamp(1.9rem, 8vw, 4rem), calc(82vw / var(--mot, 6) / 0.62)); }
+}

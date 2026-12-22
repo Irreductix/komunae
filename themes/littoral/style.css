@@ -1,0 +1,52 @@
+/* Thème « Littoral » : clair et aérien. Fond de sable pâle, lettres larges et légères, vagues, lignes d'horizon. */
+.t-littoral { --cran: 0px; --sable: #fbf7ef; --dune: #f1e9da; --voile: #f1ebde; --filet: #e3d9c6; background: var(--sable); }
+.t-littoral .tete { --sol: var(--sable); --sol-3: var(--filet); --sur-sol: var(--encre); --eclat: var(--commune); --sol-colle: var(--sable); }
+.t-littoral .marque { font-weight: 300; font-stretch: 125%; text-transform: uppercase; letter-spacing: .22em; font-size: 1.05rem; }
+.t-littoral #menu a { font-weight: 400; font-stretch: 112%; letter-spacing: .05em; }
+.t-littoral :is(h1, h2, h3) { font-stretch: 122%; font-weight: 300; letter-spacing: .01em; }
+.t-littoral h3 { font-weight: 500; }
+.entree-littoral { --sol: var(--sable); --sur-sol: var(--encre); --eclat: var(--commune); --doux: var(--gris); --sol-3: var(--filet); background: var(--sable); color: var(--encre); }
+.littoral-vue { position: relative; height: clamp(16rem, 38vw, 40rem); overflow: hidden; }
+.littoral-vue picture img, .littoral-vue > img, .littoral-mer { display: block; width: 100%; height: 100%; object-fit: cover; }
+.littoral-mer .ciel { fill: color-mix(in srgb, var(--commune) 14%, #fff); }
+.littoral-mer .soleil { fill: var(--vive); }
+.littoral-mer .h1 { fill: color-mix(in srgb, var(--commune) 40%, #fff); }
+.littoral-mer .h2 { fill: color-mix(in srgb, var(--commune) 68%, #fff); }
+.littoral-mer .h3 { fill: var(--commune); }
+.littoral-vague { position: absolute; inset: auto 0 -1px; width: 100%; max-width: none; height: clamp(2.6rem, 6vw, 5.6rem); }
+.littoral-vague .v1 { fill: var(--sable); opacity: .55; }
+.littoral-vague .v2 { fill: var(--sable); }
+/* le nom à gauche, très grand et très léger ; le guichet décalé sur la droite, sous un filet */
+.littoral-pied { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem clamp(1.6rem, 5vw, 6rem); align-items: start; padding-block: .2rem clamp(1.6rem, 3vw, 3.2rem); }
+.entree-littoral h1 { margin: 0; font-weight: 200; text-transform: uppercase; letter-spacing: .1em; line-height: 1.02; }
+.littoral-nom { container-type: inline-size; } /* le nom se mesure à sa case : il n'en sort jamais */
+.entree-littoral .court { font-size: min(clamp(3.4rem, 8.4vw, 9.5rem), calc(100cqi / var(--mot) / 0.92)); }
+.entree-littoral .moyen { font-size: min(clamp(2.6rem, 5.6vw, 6.4rem), calc(100cqi / var(--mot) / 0.92)); }
+.entree-littoral .long { font-size: min(clamp(1.9rem, 3.6vw, 4rem), calc(100cqi / var(--mot) / 0.92)); }
+.littoral-guichet { margin-top: clamp(.4rem, 2.2vw, 2.4rem); padding-top: 1.1rem; border-top: 1px solid var(--commune); }
+.littoral-guichet .gestes { margin-bottom: 0; }
+.entree-littoral .btn { border-radius: 999px; background: var(--commune); color: #fff; box-shadow: none; font-weight: 500; letter-spacing: .03em; }
+.entree-littoral .creux { background: none; color: var(--commune); border: 1px solid var(--commune); }
+/* les services : des lignes d'horizon, le titre à part sur la gauche */
+.cap-littoral { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 1rem clamp(1.6rem, 4vw, 5rem); padding-block: clamp(1.4rem, 3vw, 3rem); border-top: 1px solid var(--filet); }
+.cap-littoral h2 { margin: .8rem 0 0; font-size: clamp(1.3rem, 1.1rem + .8vw, 1.9rem); }
+.cap-littoral ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); column-gap: clamp(1.6rem, 4vw, 4.5rem); margin: 0; padding: 0; list-style: none; }
+.cap-littoral li { display: flex; border-bottom: 1px solid var(--filet); }
+.cap-littoral a { flex: 1; display: flex; align-items: center; gap: 1.1rem; padding: 1.15rem 0; color: var(--encre); font-size: 1.1rem; font-weight: 300; font-stretch: 118%; text-decoration: none; letter-spacing: .02em; transition: padding-left .2s var(--file), color .15s; }
+.cap-littoral a::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-left: auto; border-top: 1.5px solid var(--commune); border-right: 1.5px solid var(--commune); transform: rotate(45deg); }
+.cap-littoral a:hover { padding-left: .6rem; color: var(--commune); }
+.cap-littoral .ico { flex: none; width: 1.7rem; height: 1.7rem; fill: var(--commune); }
+/* les actualités : ouvertes, sans trait de tête ; une petite vague sous chaque titre de section */
+.t-littoral :is(.tetiere, .village) { background: none; }
+.t-littoral :is(.tetiere h2, .village h2, .prochains h2)::after { content: ""; display: block; width: 4.4rem; height: .6rem; margin-top: .55rem; background: var(--commune); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10' viewBox='0 0 22 10'%3E%3Cpath d='M0 6c3.7-4 7.3-4 11 0s7.3 4 11 0' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") repeat-x left center / 1.4rem .6rem; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='10' viewBox='0 0 22 10'%3E%3Cpath d='M0 6c3.7-4 7.3-4 11 0s7.3 4 11 0' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E") repeat-x left center / 1.4rem .6rem; }
+.t-littoral .a-la-une .vue { border-radius: 0 3.5rem 0 3.5rem; overflow: hidden; box-shadow: none; }
+.t-littoral .autres .vue { border-radius: 0 1.4rem 0 1.4rem; overflow: hidden; box-shadow: none; }
+.t-littoral .prochains { background: none; border-radius: 0; border-top: 1px solid var(--commune); padding-inline: 0; }
+.t-littoral .signaler { border-radius: 2.6rem 0 2.6rem 0; }
+@media (max-width: 56rem) {
+  .littoral-pied { grid-template-columns: minmax(0, 1fr); }
+  .littoral-guichet { margin-top: 0; }
+  .cap-littoral { grid-template-columns: minmax(0, 1fr); }
+  .cap-littoral h2 { margin: 0; }
+  .t-littoral .marque { letter-spacing: .1em; }
+}

@@ -1,0 +1,59 @@
+/* Thème « Fronton » : le nom au centre en lettres à empattements, un menu aux couleurs de chaque rubrique, la photo sur toute la largeur, taillée en facettes. Fond clair. */
+.t-fronton { --cran: 0px; --serif: "Fraunces", Georgia, "Times New Roman", serif; }
+.t-fronton .tete { --sol: #fff; --sol-3: var(--trait); --sur-sol: var(--encre); --eclat: var(--commune); }
+.t-fronton :is(h1, h2, h3) { font-family: var(--serif); font-stretch: 100%; letter-spacing: -.012em; }
+@media (min-width: 56.01rem) {
+  /* le nom au centre, entre deux filets ; le menu dessous, centré */
+  .t-fronton .tete > .large { flex-direction: column; justify-content: center; gap: .9rem; padding-block: 1.2rem .2rem; }
+  .t-fronton .marque { font-family: var(--serif); font-stretch: 100%; font-weight: 500; font-size: clamp(2rem, 3.4vw, 3.4rem); letter-spacing: -.01em; }
+  .t-fronton .marque::before, .t-fronton .marque::after { content: ""; flex: none; width: clamp(2rem, 6vw, 6rem); height: 1px; background: var(--encre); }
+  .t-fronton .marque img { height: 52px; }
+  .t-fronton #menu ul { justify-content: center; gap: 0 clamp(1.2rem, 2.4vw, 2.6rem); }
+  /* chaque rubrique a son trait, d'une couleur de la palette */
+  .t-fronton #menu a { padding: .55rem .1rem; border-bottom: 4px solid var(--c, var(--commune)); background: none; text-transform: uppercase; font-size: .84rem; font-weight: 700; letter-spacing: .07em; }
+  .t-fronton #menu li:nth-child(4n + 2) a { --c: var(--vive-2); }
+  .t-fronton #menu li:nth-child(4n + 3) a { --c: var(--nuit); }
+  .t-fronton #menu li:nth-child(4n) a { --c: var(--vive-3); }
+  .t-fronton #menu a:hover, .t-fronton #menu a[aria-current] { background: color-mix(in srgb, var(--c, var(--commune)) 14%, #fff); }
+  .t-fronton #menu a[aria-current]::after { display: none; }
+  html.js body.t-fronton.e-suit .tete.reduite > .large { flex-direction: row; justify-content: space-between; gap: .3rem 2rem; padding-block: .35rem; }
+  html.js body.t-fronton.e-suit .tete.reduite .marque { font-size: 1.45rem; }
+  html.js body.t-fronton.e-suit .tete.reduite .marque::before, html.js body.t-fronton.e-suit .tete.reduite .marque::after { display: none; }
+  html.js body.t-fronton.e-suit .tete.reduite #menu ul { gap: 0 clamp(.9rem, 1.6vw, 1.8rem); }
+  html.js body.t-fronton.e-suit .tete.reduite #menu a { padding-block: .3rem; border-bottom-width: 3px; font-size: .78rem; }
+}
+.entree-fronton { --hf: clamp(15rem, 35vw, 38rem); --sol: #fff; --sur-sol: var(--encre); --eclat: var(--commune); --doux: var(--gris); --sol-3: var(--trait); background: #fff; color: var(--encre); }
+/* la photo, sur toute la largeur, taillée en facettes : une encoche en haut à gauche, une pointe en bas à droite */
+.fronton-scene { position: relative; z-index: 1; margin-top: .7rem; }
+.fronton-photo { position: relative; z-index: 1; height: var(--hf); background: var(--voile); clip-path: polygon(0 0, 12% 0, 25% 8%, 29% 0, 100% 0, 100% 78%, 93% 84%, 77% 100%, 61% 91%, 0 91%); }
+.fronton-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* deux éclats de couleur glissés sous la photo : ils dépassent le long de l'encoche et de la pointe */
+.fronton-scene::before, .fronton-scene::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+.fronton-scene::before { background: var(--vive-2); clip-path: polygon(12% 0, 15.5% 0, 25% 8%); }
+.fronton-scene::after { background: var(--vive); clip-path: polygon(61% 91%, 77% 100%, 93% 84%, 100% 78%, 100% 60%, 61% 60%); transform: translateY(clamp(.6rem, 1.2vw, 1.3rem)); }
+/* le guichet de la mairie, sur un aplat teinté qui part de la gauche et s'efface vers la droite */
+.fronton-aplat { margin-top: calc(var(--hf) * -.09); padding-top: calc(var(--hf) * .09 + clamp(1.2rem, 2vw, 2rem)); background: linear-gradient(90deg, color-mix(in srgb, var(--commune) 15%, #fff) 0 44%, #fff 70%); }
+.fronton-texte { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2.4rem; padding-bottom: clamp(1.4rem, 2.4vw, 2.6rem); }
+.entree-fronton .guichet { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 2.4rem; margin: 0; }
+.entree-fronton .guichet .quand { margin: 0; font-family: var(--serif); font-stretch: 100%; font-size: clamp(1.35rem, 1.1rem + 1vw, 2rem); line-height: 1.15; }
+.entree-fronton .guichet address { color: var(--encre); }
+.entree-fronton .gestes { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0; }
+.entree-fronton .btn { margin: 0; background: var(--encre); color: #fff; box-shadow: none; }
+.entree-fronton .creux { background: #fff; color: var(--encre); box-shadow: inset 0 0 0 1.5px var(--encre); }
+/* sans photo, une bande aux couleurs de la commune garde la découpe */
+.entree-fronton:has(.sans-photo) { --hf: clamp(6rem, 14vw, 12rem); }
+.fronton-scene.sans-photo { height: var(--hf); background: linear-gradient(115deg, var(--commune), var(--nuit)); clip-path: polygon(0 0, 12% 0, 25% 8%, 29% 0, 100% 0, 100% 78%, 93% 84%, 77% 100%, 61% 91%, 0 91%); }
+.fronton-scene.sans-photo::before, .fronton-scene.sans-photo::after { display: none; }
+/* les services : des tuiles teintées, le dessin au-dessus d'un nom en capitales */
+.tuiles-fronton { padding-block: clamp(1.6rem, 2.6vw, 2.8rem) clamp(1rem, 2vw, 2rem); text-align: center; }
+.tuiles-fronton h2 { display: inline-block; margin: 0 0 1.3rem; padding: .32rem .9rem; background: var(--encre); color: #fff; font-family: "Mona Sans", sans-serif; text-transform: uppercase; font-size: 1rem; font-weight: 700; letter-spacing: .08em; }
+.tuiles-fronton ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap: .45rem; margin: 0; padding: 0; list-style: none; }
+.tuiles-fronton li { display: flex; }
+.tuiles-fronton a { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .7rem; min-height: 7.6rem; padding: 1rem .8rem; background: color-mix(in srgb, var(--commune) 9%, #fff); color: var(--encre); text-align: center; text-decoration: none; text-transform: uppercase; font-size: .8rem; font-weight: 650; letter-spacing: .05em; line-height: 1.25; transition: background .15s; }
+.tuiles-fronton a:hover { background: #fff; box-shadow: inset 0 0 0 2px var(--commune); }
+.tuiles-fronton .ico { width: 2.1rem; height: 2.1rem; fill: var(--commune); }
+@media (max-width: 56rem) {
+  .entree-fronton { --hf: clamp(12rem, 54vw, 20rem); }
+  .fronton-aplat { background: linear-gradient(90deg, color-mix(in srgb, var(--commune) 15%, #fff) 0 60%, #fff); }
+  .tuiles-fronton ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -1,0 +1,45 @@
+/* Thème « Cartel » : un en-tête clair avec la recherche, la photo en grand sous une carte blanche, les démarches en petites tuiles. Fond clair. */
+.t-cartel { --cran: 0px; }
+.t-cartel .tete { --sol: #fff; --sol-3: var(--trait); --sur-sol: var(--encre); --eclat: var(--commune); box-shadow: 0 2px 14px rgba(20, 23, 28, .08); position: relative; z-index: 4; }
+.t-cartel #menu a { text-transform: uppercase; font-size: .86rem; font-weight: 650; letter-spacing: .08em; }
+.tete-cartel { display: flex; order: 2; flex: 0 1 17rem; border-bottom: 2px solid var(--commune); }
+.tete-cartel input { flex: 1; min-width: 0; padding: .35rem .2rem; border: 0; background: none; color: var(--encre); font-size: .92rem; }
+.tete-cartel button { margin: 0; padding: .3rem .5rem; background: none; color: var(--commune); font-size: .82rem; box-shadow: none; }
+@media (max-width: 68rem) {
+  .tete-cartel { display: none; }
+}
+/* le haut de l'accueil : blanc en haut, la couleur de la commune derrière le bas de la photo */
+.entree-cartel { --sol: #fff; --sur-sol: var(--encre); --eclat: var(--commune); --doux: var(--gris); --sol-3: var(--trait); background: linear-gradient(#fff 0 64%, var(--commune) 64%); color: var(--encre); }
+.entree-cartel > .large { padding-block: clamp(1.4rem, 2.4vw, 2.6rem) clamp(1.6rem, 3vw, 3.2rem); }
+.cartel-tete { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1.6rem; margin-bottom: 1.4rem; }
+.cartel-rubrique { margin: 0; padding-left: .8rem; border-left: .28rem solid var(--vive-2); color: var(--commune); text-transform: uppercase; font-weight: 400; font-size: clamp(1.5rem, 2.2vw, 2.2rem); letter-spacing: .04em; line-height: 1; }
+.cartel-pastilles { display: flex; flex-wrap: wrap; gap: .5rem .6rem; margin: 0; padding: 0; list-style: none; }
+.cartel-pastilles a { display: block; padding: .32rem 1rem; border: 1px solid var(--commune); border-radius: 999px; background: #fff; color: var(--encre); text-decoration: none; font-size: .9rem; transition: background .15s, color .15s; }
+.cartel-pastilles a:hover { background: var(--commune); color: #fff; }
+.cartel-scene { position: relative; display: flex; align-items: center; min-height: clamp(18rem, 30vw, 30rem); }
+.cartel-photo { position: absolute; inset: 0 0 0 22%; overflow: hidden; }
+.cartel-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cartel-carte { position: relative; z-index: 2; width: min(100%, 30rem); padding: clamp(1.3rem, 2.2vw, 2.2rem); background: #fff; box-shadow: 0 10px 34px rgba(20, 23, 28, .16); }
+.entree-cartel h1 { font-stretch: 100%; letter-spacing: -.02em; }
+.entree-cartel .court { font-size: clamp(2.4rem, 3.8vw, 4rem); }
+.entree-cartel .moyen { font-size: clamp(2rem, 3vw, 3.2rem); }
+.entree-cartel .long { font-size: clamp(1.6rem, 2.4vw, 2.6rem); line-height: 1.04; }
+.entree-cartel .gestes { margin-bottom: 0; }
+.entree-cartel .btn { background: var(--commune); color: #fff; box-shadow: none; }
+.entree-cartel .creux { background: none; color: var(--commune); border-color: var(--commune); }
+/* les démarches : de petites tuiles blanches, le pictogramme en haut, le nom en bas */
+.demarches-cartel { padding-block: clamp(1.8rem, 3vw, 3.2rem); background: var(--voile); }
+.demarches-cartel h2 { margin: 0 0 1.2rem; padding-left: .8rem; border-left: .28rem solid var(--vive-2); color: var(--commune); text-transform: uppercase; font-weight: 400; font-size: clamp(1.3rem, 1.9vw, 1.9rem); letter-spacing: .04em; line-height: 1; }
+.demarches-cartel ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.demarches-cartel li { display: flex; }
+.demarches-cartel a { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; min-height: 7.4rem; padding: .9rem .95rem; border-radius: 8px; background: #fff; color: var(--encre); text-decoration: none; font-weight: 700; font-size: .9rem; line-height: 1.2; transition: background .15s, color .15s; }
+.demarches-cartel .ico { width: 2rem; height: 2rem; fill: var(--commune); transition: fill .15s; }
+.demarches-cartel a:hover { background: var(--commune); color: #fff; }
+.demarches-cartel a:hover .ico { fill: #fff; }
+.t-cartel main > .demarches-cartel + * { margin-top: clamp(1.6rem, 3vw, 3.2rem); }
+@media (max-width: 56rem) {
+  .entree-cartel { background: linear-gradient(#fff 0 40%, var(--commune) 40%); }
+  .cartel-scene { flex-direction: column; align-items: stretch; min-height: 0; }
+  .cartel-photo { position: static; height: 13rem; }
+  .cartel-carte { width: auto; margin: -2.5rem .8rem 0; }
+}

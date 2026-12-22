@@ -1,0 +1,63 @@
+/* Thème « Héritage » : un beau livre. Ivoire et pierre, lettres à empattements fines, filets, arcade, tout est centré. */
+@font-face { font-family: "Cormorant Garamond"; src: url(extension/theme-heritage/cormorant.woff2?v=1) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+.t-heritage { --cran: 0px; --ivoire: #fbf8f0; --pierre: #ebe3d0; --voile: #f2ecdd; --filet: #d5c8a8; --serif: "Cormorant Garamond", Garamond, Georgia, serif; background: var(--ivoire); }
+.t-heritage .tete { --sol: var(--ivoire); --sol-3: var(--filet); --sur-sol: var(--encre); --eclat: var(--commune); --sol-colle: var(--ivoire); border-bottom: 1px solid var(--commune); box-shadow: 0 4px 0 var(--ivoire), 0 5px 0 var(--commune); margin-bottom: 5px; }
+.t-heritage :is(h1, h2, h3), .t-heritage .marque { font-family: var(--serif); font-stretch: 100%; font-weight: 600; letter-spacing: .005em; }
+.t-heritage .marque { font-size: 1.6rem; letter-spacing: .14em; text-transform: uppercase; }
+.t-heritage #menu a { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; letter-spacing: .02em; }
+@media (min-width: 56.01rem) {
+  .t-heritage .tete > .large { flex-direction: column; justify-content: center; gap: .5rem; padding-block: 1rem .4rem; }
+  .t-heritage #menu ul { justify-content: center; gap: 0; }
+  .t-heritage #menu li { display: flex; align-items: center; }
+  .t-heritage #menu li + li::before { content: ""; width: .36rem; height: .36rem; margin-inline: clamp(.8rem, 1.6vw, 1.6rem); border: 1px solid var(--commune); transform: rotate(45deg); }
+  html.js body.t-heritage.e-suit .tete.reduite > .large { flex-direction: row; justify-content: space-between; padding-block: .3rem; }
+  html.js body.t-heritage.e-suit .tete.reduite .marque { font-size: 1.2rem; }
+}
+.entree-heritage { --sol: var(--ivoire); --sur-sol: var(--encre); --eclat: var(--commune); --doux: var(--gris); --sol-3: var(--filet); background: var(--ivoire); color: var(--encre); text-align: center; }
+.entree-heritage > .large { padding-block: clamp(1.4rem, 3vw, 3.2rem) clamp(1.6rem, 3vw, 3.2rem); }
+.entree-heritage h1 { display: flex; align-items: center; justify-content: center; gap: clamp(.8rem, 2.4vw, 2.4rem); margin: 0; font-weight: 500; line-height: 1; }
+.entree-heritage h1::before, .entree-heritage h1::after { content: ""; flex: 1; max-width: 16rem; height: 4px; border-block: 1px solid var(--commune); }
+.entree-heritage > .large { container-type: inline-size; } /* le nom se mesure à sa case : il n'en sort jamais */
+.entree-heritage .court { font-size: min(clamp(4rem, 9vw, 9.6rem), calc(100cqi / var(--mot) / 0.66)); }
+.entree-heritage .moyen { font-size: min(clamp(2.8rem, 6vw, 6.4rem), calc(100cqi / var(--mot) / 0.66)); }
+.entree-heritage .long { font-size: min(clamp(2rem, 4vw, 4.2rem), calc(100cqi / var(--mot) / 0.66)); }
+.heritage-triptyque { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.4rem clamp(1.4rem, 3.4vw, 4rem); align-items: start; margin-top: clamp(1.8rem, 3.2vw, 3.2rem); }
+.heritage-volet { margin-top: clamp(0rem, 6vw, 6rem); }
+.heritage-volet h2 { margin: 0 0 1rem; padding-block: .55rem; border-block: 1px solid var(--filet); font-size: 1.5rem; }
+.heritage-guichet .guichet { margin-bottom: 1rem; }
+.heritage-guichet .gestes { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 0; }
+.entree-heritage .btn { margin: 0; border-radius: 0; background: var(--commune); color: #fff; box-shadow: none; outline: 1px solid var(--commune); outline-offset: 3px; }
+.entree-heritage .creux { background: none; color: var(--commune); outline: 0; border: 1px solid var(--commune); }
+/* l'arcade : un double filet autour d'une fenêtre cintrée */
+.heritage-arcade { justify-self: center; width: min(100%, 30rem); aspect-ratio: 3 / 4; padding: .7rem; border: 1px solid var(--commune); border-radius: 999px 999px 0 0; }
+.heritage-arcade picture img, .heritage-arcade > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 999px 999px 0 0; }
+.heritage-arcade.vide { display: grid; place-items: center; background: var(--pierre); background-clip: content-box; }
+.heritage-arcade.vide picture img, .heritage-arcade.vide > img { width: 46%; height: auto; border-radius: 0; object-fit: contain; }
+.heritage-proches ul { margin: 0; padding: 0; list-style: none; }
+.heritage-proches li { border-bottom: 1px solid var(--filet); }
+.heritage-proches a { display: block; padding: .8rem .3rem; color: var(--encre); font: 600 1.25rem/1.25 var(--serif); text-decoration: none; }
+.heritage-proches a:hover { color: var(--commune); }
+.heritage-proches .ico { display: none; }
+/* le registre : deux colonnes, des points de conduite, comme une table des matières */
+.registre-heritage { padding-block: clamp(1rem, 2vw, 2rem) clamp(1.2rem, 2.4vw, 2.4rem); }
+.registre-heritage h2, .t-heritage :is(.tetiere h2, .village h2, .prochains h2) { font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.7rem); font-weight: 500; }
+.registre-heritage h2 { margin: 0 0 1.2rem; text-align: center; }
+.registre-heritage ul { columns: 2 22rem; column-gap: clamp(2rem, 6vw, 7rem); margin: 0; padding: 0; list-style: none; }
+.registre-heritage li { break-inside: avoid; }
+.registre-heritage a { display: flex; align-items: baseline; gap: .7rem; padding: .55rem 0; color: var(--encre); font: 600 1.25rem/1.3 var(--serif); text-decoration: none; }
+.registre-heritage a::after { content: ""; order: 1; flex: 1; min-width: 1rem; border-bottom: 2px dotted var(--filet); }
+.registre-heritage .ico { order: 2; flex: none; align-self: center; width: 1.2rem; height: 1.2rem; fill: var(--commune); }
+.registre-heritage a:hover span { color: var(--commune); }
+.t-heritage :is(.tetiere, .village) { background: none; border-top: 1px solid var(--commune); box-shadow: inset 0 5px 0 var(--ivoire), inset 0 6px 0 var(--commune); }
+.t-heritage .tetiere { justify-content: center; flex-direction: column; align-items: center; text-align: center; }
+.t-heritage .village > h2, .t-heritage .village > p { text-align: center; }
+.t-heritage :is(.prochains, .signaler, .vue) { border-radius: 0; box-shadow: none; }
+.t-heritage .prochains { background: none; border: 1px solid var(--filet); outline: 1px solid var(--filet); outline-offset: 4px; }
+.t-heritage .a-la-une h3 { font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.6rem); line-height: 1.1; }
+@media (max-width: 62rem) {
+  .heritage-triptyque { grid-template-columns: minmax(0, 1fr); }
+  .heritage-arcade { order: -1; width: min(100%, 22rem); }
+  .heritage-volet { margin-top: 0; }
+  .entree-heritage h1::before, .entree-heritage h1::after { min-width: 1rem; }
+}

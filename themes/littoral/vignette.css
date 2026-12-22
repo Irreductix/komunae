@@ -1,0 +1,4 @@
+.v-littoral { background: #fbf7ef; box-shadow: inset 0 0 0 1px var(--filet); }
+.v-littoral i:nth-child(1) { left: 0; top: 0; width: 100%; height: 54%; background: linear-gradient(color-mix(in srgb, var(--commune) 22%, #fff) 55%, var(--commune) 55%); border-radius: 0 0 50% 50% / 0 0 22% 22%; }
+.v-littoral i:nth-child(2) { left: 8%; top: 64%; width: 46%; height: .5rem; background: var(--encre); opacity: .75; }
+.v-littoral i:nth-child(3) { left: 8%; bottom: 9%; width: 84%; height: 1px; background: var(--commune); box-shadow: 0 -.55rem 0 var(--filet); }

@@ -1,0 +1,3 @@
+/* Module « PanneauPocket », côté mairie : l'aperçu du widget, à sa taille d'origine. */
+.cadre-pp { width: 300px; max-width: 100%; padding: .6rem; border-radius: 26px; background: var(--g-nuit); }
+.cadre-pp iframe { display: block; width: 100%; height: 518px; border: 0; border-radius: 18px; background: #fff; }

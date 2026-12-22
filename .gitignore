@@ -1,0 +1,11 @@
+# données d'un site : comptes, messages des habitants, photos
+/donnees/*
+!/donnees/.htaccess
+# maquette et outils du poste
+/demo/
+/lancer.cmd
+node_modules/
+*.sqlite
+*.pem
+/komunae.zip
+/installer-komunae.php

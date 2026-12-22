@@ -1,0 +1,5 @@
+.coches-sante { columns: 3 14rem; column-gap: 2rem; margin-bottom: 1rem; }
+.coches-sante .choix { break-inside: avoid; }
+.module-atlas { display: block; width: 100%; min-height: 30rem; margin-block: .8rem; border: 1px solid var(--g-bord); border-radius: 12px; background: #fff; }
+.feuille-atlas { height: min(90vh, 70rem); }
+.module-attente { padding: 1rem 1.2rem; border: 2px dashed var(--g-bord); border-radius: 12px; color: var(--gris); }

@@ -1,0 +1,28 @@
+/* Thème « Belvédère » : la photo sur tout l'écran, le nom et la recherche à son pied, une découpe en pointe vers la suite. */
+.entree-belvedere { position: relative; display: flex; align-items: flex-end; min-height: min(94vh, 62rem); --sol: var(--nuit); --sur-sol: #fff; --eclat: var(--vive); --sol-3: var(--nuit-3); background: var(--nuit); color: #fff; text-align: center; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9vw), 30% 100%, 0 calc(100% - 6vw)); }
+.entree-belvedere .fond-une { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.entree-belvedere::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(8, 12, 20, .5) 0%, rgba(8, 12, 20, .05) 26%, rgba(8, 12, 20, .25) 52%, rgba(8, 12, 20, .78) 100%); }
+.entree-belvedere > .large { position: relative; z-index: 2; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; padding-block: 8rem calc(10vw + 2.6rem); }
+.belvedere-blason { width: auto; height: clamp(4.4rem, 7vw, 7.4rem); margin-bottom: .9rem; filter: drop-shadow(0 4px 18px rgba(0, 0, 0, .45)); }
+.entree-belvedere h1 { margin: 0; text-transform: uppercase; letter-spacing: .05em; font-stretch: 112%; text-shadow: 0 2px 30px rgba(0, 0, 0, .55); }
+.entree-belvedere .court { font-size: min(clamp(2.6rem, 5vw, 5.4rem), calc(82vw / var(--mot, 6) / 0.86)); }
+.entree-belvedere .moyen { font-size: min(clamp(2.1rem, 4vw, 4.3rem), calc(82vw / var(--mot, 6) / 0.86)); }
+.entree-belvedere .long { font-size: min(clamp(1.6rem, 3vw, 3.3rem), calc(82vw / var(--mot, 6) / 0.86)); line-height: 1.05; }
+.belvedere-etat { margin: .7rem 0 1.5rem; font: 500 .95rem/1.4 var(--mono); }
+.chercher-belvedere { display: flex; width: min(100%, 34rem); max-width: 100%; margin-bottom: 1.1rem; box-shadow: 0 10px 34px rgba(0, 0, 0, .35); }
+.chercher-belvedere input { flex: 1; min-width: 0; padding: 1rem 1.3rem; border: 0; border-radius: 0; background: var(--vive); color: var(--nuit); font-size: 1.1rem; font-weight: 600; }
+.chercher-belvedere input::placeholder { color: var(--nuit); opacity: .8; }
+.chercher-belvedere button { --cran: 0px; margin: 0; padding-inline: 1.4rem; border-radius: 0; background: var(--nuit); color: #fff; box-shadow: none; }
+.belvedere-touches { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.belvedere-touches a { display: block; padding: .5rem 1.2rem; background: #fff; color: #14171c; text-decoration: none; font-style: italic; font-weight: 600; font-size: .98rem; transition: background .15s; }
+.belvedere-touches a:hover { background: var(--vive); color: var(--nuit); }
+.entree-belvedere + * { margin-top: clamp(1rem, 2vw, 2.4rem); }
+@media (min-width: 56.01rem) {
+  /* sur l'accueil, l'en-tête se pose sur la photo */
+  .t-belvedere:has(.entree-belvedere) .tete { position: relative; z-index: 6; --sol: transparent; --sol-colle: var(--nuit); --sur-sol: #fff; --eclat: var(--vive); background: none; }
+  .t-belvedere:has(.entree-belvedere) main { margin-top: calc(-1 * var(--h-tete, 4.6rem)); }
+}
+@media (max-width: 56rem) {
+  .entree-belvedere { min-height: 34rem; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.6rem), 30% 100%, 0 calc(100% - 1.8rem)); }
+  .entree-belvedere > .large { padding-block: 3rem 5rem; }
+}

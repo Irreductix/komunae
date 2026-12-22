@@ -1,0 +1,12 @@
+.heures { border-collapse: collapse; margin: .6rem 0 1.1rem; }
+.heures th { text-align: left; font-weight: 600; padding: .25rem 1rem .25rem 0; font-size: .92rem; }
+.heures thead th { color: var(--gris); font-weight: 500; }
+.heures td { padding: .25rem 1.2rem .25rem 0; white-space: nowrap; }
+.heures input { width: auto; }
+@media (max-width: 40rem) {
+  .heures, .heures tbody, .heures tr, .heures th, .heures td { display: block; }
+  .heures thead { display: none; }
+  .heures tr { padding: .45rem 0; border-bottom: 1px solid var(--g-trait, var(--filet)); }
+  .heures td { padding: .15rem 0; white-space: normal; }
+  .g .heures input { padding-inline: .4rem; }
+}

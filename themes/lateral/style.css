@@ -1,0 +1,38 @@
+.tete-guichet { display: none; }
+.t-lateral main { --sol: var(--voile); --sol-2: var(--filet); --sol-3: var(--trait); --sur-sol: var(--encre); --doux: var(--gris); --eclat: var(--commune); }
+.t-lateral .une h1 { color: var(--commune); }
+.t-lateral .guichet .quand span { color: var(--commune); }
+.t-lateral .une .btn { background: var(--commune); color: #fff; box-shadow: 0 var(--cran) 0 var(--nuit); }
+.t-lateral .une .btn:hover { box-shadow: 0 calc(var(--cran) - 2px) 0 var(--nuit); }
+.t-lateral .une .creux { background: #fff; color: var(--commune); border-color: var(--commune); }
+.t-lateral .voisines path { fill: #fff; stroke: var(--trait); }
+.t-lateral .voisines path:hover { fill: var(--pale); }
+.t-lateral .territoire::before { border-color: var(--commune); }
+.t-lateral .releve { background: var(--commune); color: #fff; }
+.t-lateral .liaison { stroke: var(--commune); }
+.t-lateral .titre-page { border-bottom: 1.5px solid var(--trait); }
+.t-lateral .intitule h1 { color: var(--commune); }
+@media (min-width: 64rem) {
+  .t-lateral { --cote: 17.5rem; --marge: max(clamp(1.6rem, 3.2vw, 4.5rem), (100vw - var(--cote) - 1840px) / 2); padding-left: var(--cote); }
+  .t-lateral .tete { position: fixed; inset: 0 auto 0 0; z-index: 8; width: var(--cote); overflow-y: auto; scrollbar-width: thin; }
+  html.js body.t-lateral.e-suit .tete { position: fixed; } /* déjà toujours visible : le réglage « l'en-tête reste visible » ne change rien ici */
+  .t-lateral .tete > .large { flex-direction: column; flex-wrap: nowrap; align-items: stretch; justify-content: flex-start; gap: 1.7rem; min-height: 100%; margin: 0; padding: 1.9rem 1.5rem 1.5rem; }
+  .t-lateral .marque { flex-direction: column; align-items: flex-start; gap: 1rem; font-size: 1.55rem; line-height: 1.08; }
+  .t-lateral .marque img { height: 68px; }
+  .t-lateral .marque small { margin-top: .35rem; }
+  .t-lateral #menu ul { flex-direction: column; flex-wrap: nowrap; gap: 0; }
+  .t-lateral #menu li { border-top: 1.5px solid var(--sol-3); }
+  .t-lateral #menu li:last-child { border-bottom: 1.5px solid var(--sol-3); }
+  .t-lateral #menu a { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .72rem 0; background: none; transition: padding-left .18s var(--file), color .12s; }
+  .t-lateral #menu a::before { content: ""; order: 2; flex: none; width: 11px; height: 11px; background: currentColor; clip-path: polygon(0 41%, 66% 41%, 40% 13%, 53% 0, 100% 50%, 53% 100%, 40% 87%, 66% 59%, 0 59%); opacity: .45; }
+  .t-lateral #menu a:hover { padding-left: .4rem; color: var(--eclat); }
+  .t-lateral #menu a[aria-current] { padding-left: .9rem; color: var(--eclat); }
+  .t-lateral #menu a[aria-current]::after { inset: .55rem auto .55rem 0; width: 4px; height: auto; }
+  .t-lateral .tete-guichet { display: grid; gap: .35rem; margin-top: auto; padding-top: 1.1rem; border-top: 2px solid var(--sur-sol); font-size: .92rem; }
+  .t-lateral .tete-guichet p { margin: 0; font: 500 .84rem/1.45 var(--mono); color: var(--doux); }
+  .t-lateral .tete-guichet a { color: inherit; font-weight: 650; }
+  .t-lateral .tete-guichet a[href^="tel"] { font: 700 1.25rem/1.3 "Mona Sans", sans-serif; font-stretch: 112%; text-decoration: none; color: var(--eclat); }
+  .t-lateral :is(.maquette, .alerte, .indicateur, .apercu) { position: relative; }
+  .t-lateral .une > .large { min-height: clamp(25rem, 27vw, 33rem); }
+  .t-lateral .bandeau .ici-mairie { display: none; }   /* la colonne le dit déjà */
+}

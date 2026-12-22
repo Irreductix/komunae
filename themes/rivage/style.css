@@ -1,0 +1,71 @@
+/* Thème « Rivage » : la photo en grand dans un cadre fin aux coins arrondis, des nuages fondus à son pied, la recherche au centre, les services dans des ronds en pointillé. */
+.t-rivage { --cran: 0px; }
+.t-rivage .tete { --sol: var(--nuit); --sol-3: var(--nuit-3); --sur-sol: #fff; --eclat: var(--vive); --sol-colle: var(--nuit); }
+.entree-rivage { --sol: var(--nuit); --sur-sol: #fff; --eclat: var(--vive); --doux: #e7ebf2; --sol-3: var(--nuit-3); background: var(--nuit); color: #fff; }
+/* la scène : la photo, ou sans elle un dégradé aux couleurs de la commune */
+.rivage-scene { --bord: clamp(.7rem, 1.7vw, 2.2rem); position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: clamp(27rem, 43vw, 43rem); overflow: hidden; background: linear-gradient(155deg, var(--commune), var(--nuit-2) 58%, var(--nuit)); }
+.rivage-fond { position: absolute; inset: 0; z-index: -3; width: 100%; height: 100%; object-fit: cover; }
+/* un voile en haut, pour le menu ; un fondu vers la nuit en bas, sous les nuages */
+.rivage-scene::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(8, 12, 22, .6) 0, rgba(8, 12, 22, .18) 26%, rgba(8, 12, 22, .04) 48%, color-mix(in srgb, var(--nuit) 50%, transparent) 82%, var(--nuit) 100%); }
+.rivage-nuages { position: absolute; inset: auto 0 -1px; z-index: -1; width: 100%; max-width: none; height: max(12.5vw, 5.2rem); fill: var(--nuit); }
+.rivage-nuages .n1 { opacity: .36; }
+.rivage-nuages .n2 { opacity: .62; }
+/* le cadre fin, aux coins arrondis, qui se fond vers le bas */
+.rivage-scene::after { content: ""; position: absolute; inset: .7rem var(--bord) 0; z-index: -1; border: 1.5px solid rgba(255, 255, 255, .88); border-bottom: 0; border-radius: 18px 18px 0 0; -webkit-mask-image: linear-gradient(#000 56%, transparent 88%); mask-image: linear-gradient(#000 56%, transparent 88%); pointer-events: none; }
+.rivage-scene > .large { flex: 1; display: flex; min-width: 0; }
+.rivage-cadre { position: relative; flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; padding-block: 1.8rem clamp(5.6rem, 10.5vw, 10.5rem); text-align: center; }
+.rivage-etat { margin: 0 0 1rem; font: 500 .8rem/1.4 var(--mono); text-shadow: 0 1px 10px rgba(0, 0, 0, .7); }
+/* le cartouche : le blason et le nom, dans un cadre arrondi */
+.rivage-cartouche { display: flex; flex-direction: column; align-items: center; gap: .55rem; max-width: 100%; margin-bottom: 1.6rem; padding: .95rem 1.6rem 1.05rem; border: 1.5px solid rgba(255, 255, 255, .88); border-radius: 18px; background: rgba(8, 12, 22, .3); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.rivage-blason { width: auto; height: clamp(3.2rem, 4.6vw, 4.8rem); }
+.entree-rivage h1 { margin: 0; text-transform: uppercase; font-stretch: 100%; font-weight: 700; letter-spacing: .08em; line-height: 1.08; }
+.entree-rivage .court { font-size: min(clamp(1.7rem, 2.6vw, 2.8rem), calc(60vw / var(--mot, 6) / 0.82)); }
+.entree-rivage .moyen { font-size: min(clamp(1.45rem, 2.2vw, 2.4rem), calc(60vw / var(--mot, 6) / 0.82)); }
+.entree-rivage .long { font-size: min(clamp(1.2rem, 1.8vw, 1.9rem), calc(60vw / var(--mot, 6) / 0.82)); }
+/* la recherche : une pastille blanche, posée sur le haut des nuages */
+.chercher-rivage { display: flex; align-items: center; width: min(100%, 31rem); margin-top: auto; padding: .3rem .3rem .3rem 3.1rem; border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314171c' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='m15.5 15.5 5 5'/%3E%3C/svg%3E") 1.1rem 50% / 1.3rem no-repeat; box-shadow: 0 10px 30px rgba(8, 12, 22, .38); }
+.chercher-rivage input { flex: 1; min-width: 0; padding: .72rem .6rem .72rem 0; border: 0; background: none; color: #14171c; font-size: 1.02rem; }
+.chercher-rivage button { margin: 0; padding: .62rem 1.3rem; border-radius: 999px; background: var(--commune); color: #fff; font-size: .92rem; box-shadow: none; }
+/* l'onglet du bord droit, arrondi d'un seul côté */
+.rivage-onglet { position: absolute; right: 0; bottom: clamp(.5rem, 1.4vw, 1.6rem); z-index: 1; display: flex; align-items: center; gap: .7rem; padding: .7rem 1.5rem .7rem 1.3rem; border-radius: 2.3rem 0 0 2.3rem; background: var(--vive); color: var(--nuit); text-decoration: none; text-transform: uppercase; font-size: .95rem; letter-spacing: .04em; line-height: 1.15; box-shadow: 0 8px 24px rgba(8, 12, 22, .32); transition: padding-right .2s var(--file); }
+.rivage-onglet:hover { padding-right: 2.1rem; }
+.entree-rivage .rivage-onglet:focus-visible { outline-color: #fff; }
+.rivage-onglet svg { flex: none; width: 1.7rem; height: 1.7rem; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.entree-rivage .deux > * { display: block; }
+.entree-rivage .deux span { font-weight: 400; }
+.entree-rivage .deux b { font-weight: 800; }
+/* les trois grandes entrées, sous les nuages : un dessin, le nom sur deux lignes, un filet entre elles */
+.rivage-trois { display: grid; grid-auto-flow: column; justify-content: center; margin: 0; padding: clamp(1.1rem, 2vw, 2rem) 0 clamp(4rem, 6vw, 5.6rem); list-style: none; }
+.rivage-trois li { display: flex; min-width: 0; padding-inline: clamp(1.4rem, 3.4vw, 4rem); }
+.rivage-trois li + li { border-left: 1px solid rgba(255, 255, 255, .3); }
+.rivage-trois a { display: flex; align-items: center; gap: 1rem; min-width: 0; color: #fff; text-decoration: none; text-transform: uppercase; font-size: 1.04rem; letter-spacing: .04em; line-height: 1.2; }
+.rivage-trois .ico { flex: none; width: 2.7rem; height: 2.7rem; fill: var(--vive); }
+.rivage-trois a:hover b { text-decoration: underline; text-decoration-color: var(--vive); text-decoration-thickness: 2px; text-underline-offset: .22em; }
+/* « En un clic » : un rond plein qui chevauche le haut de page, puis les services dans des ronds en pointillé */
+.clic-rivage { position: relative; z-index: 2; display: flex; align-items: flex-start; gap: 1rem clamp(1.4rem, 3vw, 3.4rem); margin-top: -2.6rem; padding-bottom: clamp(1.2rem, 2.4vw, 2.6rem); }
+.clic-rivage h2 { flex: none; display: grid; place-items: center; width: 9.4rem; height: 9.4rem; margin: 0; border-radius: 50% 50% 50% 0; background: var(--commune); color: #fff; font-size: 1.3rem; font-weight: 500; line-height: 1.15; text-align: center; }
+.clic-rivage ul { flex: 1; display: grid; grid-template-columns: repeat(auto-fill, minmax(7.6rem, 1fr)); gap: 1.2rem .8rem; margin: 3.4rem 0 0; padding: 0; list-style: none; }
+.clic-rivage a { display: flex; flex-direction: column; align-items: center; gap: .65rem; color: var(--encre); text-align: center; text-decoration: none; font-size: .88rem; line-height: 1.25; }
+.clic-rivage .ico { box-sizing: border-box; width: 4.2rem; height: 4.2rem; padding: 1.05rem; border: 1.5px dashed var(--commune); border-radius: 50%; fill: var(--commune); transition: background .15s, fill .15s; }
+.clic-rivage a:hover .ico { background: var(--commune); fill: #fff; border-style: solid; }
+@media (min-width: 56.01rem) {
+  /* sur l'accueil, l'en-tête se pose sur la photo, dans le cadre ; le cartouche porte déjà le blason et le nom.
+     Si le menu passe sur deux lignes, ce qui dépasse de la photo reste sur fond de nuit. */
+  .t-rivage:has(.entree-rivage) .tete { position: relative; z-index: 6; background: linear-gradient(var(--nuit) calc(100% - var(--h-tete, 4.1rem)), transparent 0); }
+  .t-rivage:has(.entree-rivage) main { margin-top: calc(-1 * var(--h-tete, 4.1rem)); }
+  .t-rivage:has(.entree-rivage) .tete:not(.reduite) .marque { visibility: hidden; }
+  .rivage-cadre { padding-top: calc(var(--h-tete, 4.1rem) + 1.2rem); }
+  .rivage-etat { position: absolute; top: calc(var(--h-tete, 4.1rem) + 1.2rem); right: 0; max-width: 13rem; margin: 0; text-align: right; }
+}
+@media (max-width: 56rem) {
+  .rivage-scene { min-height: 25rem; }
+  .rivage-cadre { padding-bottom: 5.6rem; }
+  .rivage-onglet { bottom: .5rem; padding: .5rem 1rem .5rem .9rem; font-size: .8rem; gap: .5rem; }
+  .rivage-onglet svg { width: 1.3rem; height: 1.3rem; }
+  .rivage-trois { grid-auto-flow: row; justify-content: stretch; padding-top: .4rem; }
+  .rivage-trois li { padding: .95rem 0; }
+  .rivage-trois li + li { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .3); }
+  .clic-rivage { flex-direction: column; align-items: stretch; margin-top: -1.6rem; }
+  .clic-rivage h2 { width: 7rem; height: 7rem; font-size: 1.05rem; }
+  .clic-rivage ul { margin-top: .4rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

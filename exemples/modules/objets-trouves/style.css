@@ -1,0 +1,5 @@
+/* Feuille du module « Objets trouvés », pour le site. Elle s'ajoute à celle du cœur quand le module est allumé.
+   Les couleurs viennent des variables du site (--commune, --voile, --gris…) : le module suit ainsi la palette de la commune et son thème. */
+.objets-trouves { padding-block: var(--air) calc(var(--air) + 1rem); }
+.objets-trouves .chapo { max-width: 56rem; font-size: 1.1rem; }
+.objets-trouves .fiches-d li { box-shadow: inset 6px 0 0 var(--commune); }

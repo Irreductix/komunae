@@ -1,0 +1,7 @@
+.sante { padding-block: var(--air) calc(var(--air) + 1rem); }
+.sante .chapo { max-width: 52rem; }
+.module-atlas { display: block; width: 100%; height: 60rem; margin-block: 1.2rem .6rem; border: 0; background: none; }  /* hauteur d'attente : la feuille annonce la sienne dès qu'elle est écrite */
+.porte-atlas { max-width: 46rem; margin-block: 1.2rem; padding: 1.1rem 1.4rem; border-radius: 14px; background: var(--voile); }
+.sante .note { max-width: 62rem; }
+.sante .gestes, .gestes:has([data-imprimer-atlas]) { margin-block: .4rem 1.2rem; text-align: center; }
+.module-attente { padding: 1rem 1.2rem; border: 2px dashed var(--trait); border-radius: 12px; color: var(--gris); }

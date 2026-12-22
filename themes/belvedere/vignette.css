@@ -1,0 +1,4 @@
+.v-belvedere { background: linear-gradient(165deg, var(--commune), var(--nuit) 75%); }
+.v-belvedere i:nth-child(1) { left: 34%; top: 34%; width: 32%; height: .85rem; background: #fff; }
+.v-belvedere i:nth-child(2) { left: 24%; top: 58%; width: 52%; height: .8rem; background: var(--vive); }
+.v-belvedere i:nth-child(3) { inset: auto 0 0; height: 30%; background: #fff; clip-path: polygon(0 55%, 30% 100%, 100% 20%, 100% 100%, 0 100%); }

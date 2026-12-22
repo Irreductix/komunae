@@ -1,0 +1,15 @@
+/* Module « Distinctions » : de petits panneaux sur deux pieds, comme à l'entrée de la commune. */
+.distinctions { padding-block: clamp(1.4rem, 2.6vw, 2.8rem); }
+.distinctions h2 { margin: 0 0 1.4rem; }
+.panneaux-d { display: flex; flex-wrap: wrap; gap: 1.6rem 1.4rem; margin: 0; padding: 0 0 1.1rem; list-style: none; }
+.panneaux-d li { display: flex; }
+.panneau-d { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .35rem; width: 13.5rem; max-width: 100%; min-height: 7.6rem; padding: .9rem 1rem .8rem; border: 3px solid var(--encre); border-radius: 9px; background: #fff; color: var(--encre); text-align: center; text-decoration: none; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 4.5px var(--commune); }
+/* les deux pieds du panneau */
+.panneau-d::before, .panneau-d::after { content: ""; position: absolute; top: 100%; width: .42rem; height: 1.1rem; background: var(--gris); }
+.panneau-d::before { left: 22%; }
+.panneau-d::after { right: 22%; }
+.panneau-d svg { width: 2rem; height: 2rem; fill: var(--commune); }
+.panneau-d strong { font-stretch: 88%; font-weight: 800; font-size: 1.02rem; line-height: 1.15; text-transform: uppercase; letter-spacing: .01em; }
+.panneau-d small { font: 500 .78rem/1.3 var(--mono); color: var(--gris); }
+a.panneau-d { transition: transform .15s; }
+a.panneau-d:hover { transform: translateY(-3px); }

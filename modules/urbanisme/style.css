@@ -1,0 +1,16 @@
+.urbanisme { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.4rem var(--colonne); align-items: start; padding-block: var(--air) calc(var(--air) + 1rem); }
+.urbanisme h2 { font-size: 1.3rem; }
+.urbanisme > section:only-of-type, .quoi-u, .urbanisme > .depot-u:first-child { grid-column: 1 / -1; }
+.regle-u { margin-bottom: 1rem; padding: 1.2rem 1.4rem 1.1rem; border-radius: 14px; background: var(--voile); box-shadow: inset 8px 0 0 var(--commune); }
+.regle-u p { margin: 0; font-size: 1.08rem; line-height: 1.45; }
+.regle-u .suites { margin-top: .7rem; font-size: .96rem; }
+.regles-u h3 { margin: 1.4rem 0 .4rem; font-size: 1.05rem; }
+.docs-u { list-style: none; margin: 0; padding: 0; }
+.docs-u li { padding: .5rem 0; border-bottom: 1px solid var(--filet); }
+.docs-u a { font-weight: 650; }
+.depot-u .btn { margin-top: .2rem; }
+.delai-u { font: 500 .88rem/1.45 var(--mono); color: var(--gris); }
+.quoi-u > .note { max-width: 66rem; margin: 1.2rem 0 0; }
+@media (max-width: 56rem) {
+  .urbanisme { grid-template-columns: minmax(0, 1fr); }
+}

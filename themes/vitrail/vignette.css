@@ -1,0 +1,4 @@
+.v-vitrail { background: linear-gradient(200deg, var(--vive), var(--commune) 45%, var(--nuit)); }
+.v-vitrail i:nth-child(1) { left: 30%; top: 16%; width: 40%; height: 1rem; background: #fff; }
+.v-vitrail i:nth-child(2) { left: 18%; top: 44%; width: 64%; height: .85rem; background: #fff; border-radius: 3px; }
+.v-vitrail i:nth-child(3) { left: 22%; top: 70%; width: 1.9rem; height: .6rem; background: var(--vive); border-radius: 3px; box-shadow: 2.3rem 0 0 var(--vive), 4.6rem 0 0 #fff, 6.9rem 0 0 #fff; }

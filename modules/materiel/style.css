@@ -1,0 +1,3 @@
+.prets { list-style: none; padding: 0; margin: 0; }
+.prets li { padding-block: .7rem; border-top: 1px solid var(--filet); }
+.prets .date { margin-left: .5rem; }

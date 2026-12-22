@@ -1,0 +1,11 @@
+.annuaire { padding-block: var(--air) calc(var(--air) + 1rem); }
+.annuaire .recherche { max-width: 34rem; margin: 1.2rem 0 .2rem; }
+.annuaire .recherche div { display: flex; gap: .6rem; }
+.cartes-a h2 { font-size: 1.2rem; margin-bottom: .3em; }
+.cartes-a p { margin: 0 0 .45rem; }
+.cartes-a p strong { color: var(--encre); }
+.cartes-a .contact-a { font-size: .95rem; line-height: 1.6; }
+.proposer { max-width: 40rem; margin-top: .6rem; padding-top: 1rem; border-top: 1px solid var(--filet); }
+.proposer summary { cursor: pointer; font-weight: 650; color: var(--commune); }
+.proposer form { margin-top: 1rem; }
+.proposer select { width: 100%; padding: .62rem .8rem; border: 1.5px solid #6d7780; border-radius: 10px; background: #fff; color: var(--encre); }

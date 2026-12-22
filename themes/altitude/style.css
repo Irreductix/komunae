@@ -1,0 +1,50 @@
+/* Thème « Altitude » : robuste et minéral. Ardoise, neige, angles francs, titres étroits et hauts, courbes de niveau. */
+.t-altitude { --cran: 0px; --ardoise: #222b33; --neige: #f4f6f7; --voile: #e8ecef; --filet: #cfd6dc; background: var(--neige); }
+.t-altitude .tete { --sol: var(--ardoise); --sol-3: #44505b; --sur-sol: #fff; --eclat: var(--vive); --sol-colle: var(--ardoise); border-bottom: 4px solid var(--touche); }
+.t-altitude :is(h1, h2, h3), .t-altitude .marque { font-stretch: 76%; font-weight: 850; letter-spacing: .005em; text-transform: uppercase; }
+.t-altitude .marque { font-size: 1.5rem; }
+.t-altitude #menu a { font-stretch: 80%; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: 1.02rem; }
+.entree-altitude { --sol: var(--ardoise); --sur-sol: #fff; --eclat: var(--vive); --doux: #c9d1d9; --sol-3: #44505b; position: relative; background: var(--neige); color: var(--encre); }
+.altitude-vue { height: clamp(18rem, 42vw, 44rem); background: var(--ardoise); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7vw), 0 100%); }
+.altitude-vue picture img, .altitude-vue > img, .altitude-vue > svg { display: block; width: 100%; height: 100%; object-fit: cover; }
+.altitude-courbes { fill: none; stroke: rgba(255, 255, 255, .2); stroke-width: 1.4; }
+.altitude-courbes path { vector-effect: non-scaling-stroke; }
+/* le bloc du nom, d'ardoise, à cheval sur la coupe ; le guichet à côté, sur la neige */
+.altitude-pied { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.2rem clamp(1.6rem, 4vw, 5rem); align-items: start; margin-top: clamp(-11rem, -11vw, -5rem); padding-bottom: clamp(1.4rem, 2.6vw, 2.6rem); }
+.altitude-nom { position: relative; display: flex; align-items: flex-end; min-height: clamp(11rem, 19vw, 19rem); overflow: hidden; padding: clamp(1.2rem, 2.4vw, 2.4rem); background: var(--ardoise); color: #fff; clip-path: polygon(0 0, calc(100% - 3.4rem) 0, 100% 3.4rem, 100% 100%, 0 100%); }
+.altitude-nom .altitude-courbes { position: absolute; inset: 0; width: 100%; height: 100%; }
+.altitude-nom::after { content: ""; position: absolute; left: 0; bottom: 0; width: 45%; height: .6rem; background: var(--touche); clip-path: polygon(0 0, 100% 0, calc(100% - .6rem) 100%, 0 100%); }
+.entree-altitude h1 { position: relative; margin: 0; line-height: .9; }
+.altitude-nom { container-type: inline-size; } /* le nom se mesure à sa case : il n'en sort jamais */
+.entree-altitude .court { font-size: min(clamp(4.4rem, 11vw, 12rem), calc(100cqi / var(--mot) / 0.62)); }
+.entree-altitude .moyen { font-size: min(clamp(3.2rem, 7vw, 7.6rem), calc(100cqi / var(--mot) / 0.62)); }
+.entree-altitude .long { font-size: min(clamp(2.2rem, 4.4vw, 4.8rem), calc(100cqi / var(--mot) / 0.62)); }
+.altitude-guichet { --sur-sol: var(--encre); --eclat: var(--commune); --doux: var(--gris); padding-top: clamp(5.6rem, 9vw, 9rem); }
+.altitude-guichet .guichet { margin-bottom: 1rem; }
+.altitude-guichet .gestes { margin-bottom: 0; }
+.entree-altitude .btn { border-radius: 0; background: var(--ardoise); color: #fff; box-shadow: none; text-transform: uppercase; font-stretch: 80%; font-weight: 800; letter-spacing: .05em; clip-path: polygon(0 0, calc(100% - .7rem) 0, 100% .7rem, 100% 100%, 0 100%); }
+.entree-altitude .creux { background: var(--filet); color: var(--encre); border: 0; }
+/* les accès : des blocs serrés au coin coupé */
+.acces-altitude { padding-block: clamp(1rem, 2vw, 2rem) clamp(1.4rem, 3vw, 3rem); }
+.acces-altitude h2, .t-altitude :is(.tetiere h2, .village h2, .prochains h2) { font-size: clamp(1.6rem, 1.3rem + 1vw, 2.4rem); }
+.acces-altitude h2::before, .t-altitude :is(.tetiere h2, .village h2, .prochains h2)::before { content: ""; display: inline-block; width: 1.1rem; height: .8em; margin-right: .6rem; vertical-align: -.04em; background: var(--touche); clip-path: polygon(45% 0, 100% 0, 55% 100%, 0 100%); }
+.acces-altitude ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.acces-altitude li { display: flex; }
+@media (min-width: 72rem) {
+  .acces-altitude ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } /* huit accès au plus : deux rangées pleines */
+}
+.acces-altitude a { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1.6rem; min-height: 9rem; padding: 1.1rem 1.2rem; background: #fff; color: var(--encre); text-decoration: none; text-transform: uppercase; font-stretch: 80%; font-weight: 800; font-size: 1.2rem; line-height: 1.08; letter-spacing: .02em; clip-path: polygon(0 0, calc(100% - 1.7rem) 0, 100% 1.7rem, 100% 100%, 0 100%); transition: background .15s, color .15s; }
+.acces-altitude .ico { width: 2rem; height: 2rem; fill: var(--commune); }
+.acces-altitude a:hover { background: var(--ardoise); color: #fff; }
+.acces-altitude a:hover .ico { fill: var(--vive); }
+.t-altitude :is(.tetiere, .village) { background: none; border-top: 1px solid var(--filet); }
+.t-altitude :is(.prochains, .signaler, .vue) { border-radius: 0; }
+.t-altitude .prochains { background: #fff; }
+.t-altitude .signaler { --sol: var(--ardoise); --doux: #c9d1d9; clip-path: polygon(0 0, calc(100% - 2rem) 0, 100% 2rem, 100% 100%, 0 100%); }
+.t-altitude .a-la-une .vue { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.4rem), 0 100%); box-shadow: none; }
+@media (max-width: 56rem) {
+  .altitude-vue { clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2rem), 0 100%); }
+  .altitude-pied { grid-template-columns: minmax(0, 1fr); margin-top: -3rem; }
+  .altitude-guichet { padding-top: 0; }
+  .altitude-nom { min-height: 8rem; }
+}

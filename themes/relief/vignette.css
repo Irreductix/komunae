@@ -1,0 +1,3 @@
+.v-relief i:nth-child(1) { left: 9%; top: 26%; width: 34%; height: .95rem; background: #fff; border-radius: 2px; }
+.v-relief i:nth-child(2) { left: 9%; top: 58%; width: 22%; height: .8rem; background: #fff; border-radius: 4px; box-shadow: 0 3px 0 var(--nuit-3); }
+.v-relief i:nth-child(3) { right: 10%; top: 18%; width: 30%; height: 62%; background: var(--commune); clip-path: polygon(18% 0, 100% 12%, 86% 100%, 0 82%); box-shadow: inset 0 -8px 0 var(--vive); }

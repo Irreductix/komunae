@@ -1,0 +1,45 @@
+/* Thème « Sillons » : un journal de pays. Papier crème, titres à empattements, filets bruns, sillons en aplats. */
+.t-sillons { --cran: 0px; --creme: #faf5e7; --terre: #4a3724; --voile: #f1e9d2; --filet: #ddcfa9; --serif: "Fraunces", Georgia, "Times New Roman", serif; background: var(--creme); }
+.t-sillons .tete { --sol: var(--creme); --sol-3: var(--filet); --sur-sol: var(--terre); --eclat: var(--commune); --sol-colle: var(--creme); border-bottom: 3px double var(--terre); }
+.t-sillons :is(h1, h2, h3), .t-sillons .marque { font-family: var(--serif); font-stretch: 100%; font-weight: 600; letter-spacing: -.012em; }
+.t-sillons .marque { font-size: 1.4rem; font-style: italic; }
+.t-sillons #menu a { font-family: var(--serif); font-size: 1.08rem; font-weight: 500; }
+.entree-sillons { --sol: var(--creme); --sur-sol: var(--terre); --eclat: var(--commune); --doux: var(--gris); --sol-3: var(--filet); background: var(--creme); color: var(--encre); }
+/* le titre à gauche, le guichet en regard, séparés par un filet comme deux colonnes d'un journal */
+.sillons-une { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem clamp(1.6rem, 4vw, 5rem); align-items: end; padding-block: clamp(1.6rem, 3.4vw, 3.6rem) clamp(1.8rem, 3vw, 3rem); }
+.sillons-salut { margin: 0 0 .2rem; font: italic 500 clamp(1.3rem, 1.1rem + .8vw, 2rem)/1.3 var(--serif); color: var(--commune); }
+.entree-sillons h1 { margin: 0; color: var(--terre); line-height: .94; letter-spacing: -.035em; }
+.sillons-titre { container-type: inline-size; } /* le nom se mesure à sa case : il n'en sort jamais */
+.entree-sillons .court { font-size: min(clamp(4.2rem, 11vw, 12rem), calc(100cqi / var(--mot) / 0.66)); }
+.entree-sillons .moyen { font-size: min(clamp(3rem, 6.6vw, 7.2rem), calc(100cqi / var(--mot) / 0.66)); }
+.entree-sillons .long { font-size: min(clamp(2.1rem, 4.2vw, 4.4rem), calc(100cqi / var(--mot) / 0.66)); }
+.sillons-guichet { padding-left: clamp(1rem, 2vw, 2rem); border-left: 1px solid var(--terre); }
+.sillons-guichet .guichet { margin-bottom: 1rem; }
+.sillons-guichet .gestes { margin-bottom: 0; }
+.entree-sillons .btn { border-radius: 2px; background: var(--terre); color: #fff; box-shadow: none; }
+.entree-sillons .creux { background: none; color: var(--terre); border: 1.5px solid var(--terre); }
+.sillons-photo { position: relative; z-index: 1; height: clamp(14rem, 30vw, 30rem); margin-bottom: clamp(-3.4rem, -3.6vw, -1.6rem); border: 1px solid var(--terre); background: var(--creme); padding: .45rem; }
+.sillons-photo picture img, .sillons-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sillons-champ { display: block; width: 100%; max-width: none; height: clamp(5rem, 9vw, 9rem); }
+.sillons-champ.seul { height: clamp(11rem, 22vw, 22rem); }
+.sillons-champ .s0 { fill: color-mix(in srgb, var(--vive) 42%, var(--creme)); }
+.sillons-champ .s1 { fill: color-mix(in srgb, var(--commune) 82%, var(--terre)); }
+.sillons-champ .s2 { fill: color-mix(in srgb, var(--vive) 80%, var(--terre)); }
+.sillons-champ .s3 { fill: color-mix(in srgb, var(--terre) 76%, var(--creme)); }
+/* le sommaire : des entrées en colonnes, réglées comme une table des matières */
+.sommaire-sillons { padding-block: clamp(1.6rem, 3vw, 3rem) clamp(1rem, 2vw, 2rem); }
+.sommaire-sillons h2 { margin: 0 0 1rem; padding-bottom: .5rem; border-bottom: 3px solid var(--terre); font-size: clamp(1.6rem, 1.3rem + 1vw, 2.3rem); }
+.sommaire-sillons ul { columns: 3 17rem; column-gap: clamp(1.6rem, 3vw, 3.4rem); column-rule: 1px solid var(--filet); margin: 0; padding: 0; list-style: none; }
+.sommaire-sillons li { break-inside: avoid; border-bottom: 1px solid var(--filet); }
+.sommaire-sillons a { display: flex; align-items: center; gap: .9rem; padding: .95rem 0; color: var(--encre); font: 500 1.18rem/1.25 var(--serif); text-decoration: none; }
+.sommaire-sillons a:hover span { text-decoration: underline; text-decoration-color: var(--commune); text-decoration-thickness: 2px; }
+.sommaire-sillons .ico { flex: none; width: 1.5rem; height: 1.5rem; fill: var(--commune); }
+.t-sillons :is(.tetiere, .village) { background: none; border-top: 3px solid var(--terre); }
+.t-sillons :is(.prochains, .signaler, .vue) { border-radius: 2px; box-shadow: none; }
+.t-sillons .prochains { background: none; border: 1px solid var(--terre); }
+.t-sillons .signaler { --sol: var(--terre); --doux: #efe6cf; }
+.t-sillons .a-la-une h3 { font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem); line-height: 1.1; }
+@media (max-width: 56rem) {
+  .sillons-une { grid-template-columns: minmax(0, 1fr); }
+  .sillons-guichet { padding: .9rem 0 0; border-left: 0; border-top: 1px solid var(--terre); }
+}

@@ -1,0 +1,7 @@
+.air-g1 { background: #50f0e6; color: #06302d; }
+.air-g2 { background: #50ccaa; color: #052a20; }
+.air-g3 { background: #f0e641; color: #302c00; }
+.air-g4 { background: #ff5050; color: #330000; }
+.air-g5 { background: #960032; color: #fff; }
+.air-g6 { background: #872181; color: #fff; }
+.air-etat { display: flex; align-items: center; gap: .8rem; }

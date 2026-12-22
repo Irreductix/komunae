@@ -1,0 +1,4 @@
+.v-horizon { background: linear-gradient(160deg, var(--vive) 0%, var(--commune) 45%, var(--nuit) 100%); }
+.v-horizon i:nth-child(1) { left: 9%; bottom: 40%; width: 42%; height: 1rem; background: #fff; border-radius: 3px; }
+.v-horizon i:nth-child(2) { left: 9%; bottom: 8%; width: 25%; height: 1.05rem; background: #fff; border-radius: 8px; box-shadow: 2.6rem 0 0 #fff, 5.2rem 0 0 #fff; }
+.v-horizon i:nth-child(3) { inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(0, 0, 0, .45)); z-index: -1; }

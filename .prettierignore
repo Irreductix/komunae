@@ -1,0 +1,8 @@
+# index.php reste écrit pour de très vieilles versions de PHP : c'est lui qui dit à la mairie que la sienne est trop ancienne.
+index.php
+donnees/
+demo/
+assets/
+*.md
+*.mjs
+*.json

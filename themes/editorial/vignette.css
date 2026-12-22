@@ -1,0 +1,4 @@
+.v-editorial { background: #fbf8f2; box-shadow: inset 0 3px 0 #fbf8f2, inset 0 4px 0 #222; border-top: 1px solid #222; }
+.v-editorial i:nth-child(1) { left: 9%; top: 26%; width: 46%; height: 1.15rem; background: #222; border-radius: 50% 8% 50% 8% / 14%; }
+.v-editorial i:nth-child(2) { left: 9%; top: 62%; width: 22%; height: .8rem; background: #222; border-radius: 999px; }
+.v-editorial i:nth-child(3) { right: 9%; top: 24%; width: 28%; height: 56%; border: 1px solid #222; background: var(--pale); }

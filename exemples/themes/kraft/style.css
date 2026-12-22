@@ -1,0 +1,13 @@
+/* Feuille du thème « Kraft ». Elle s'ajoute à celle du cœur quand ce thème est choisi : elle ne redéfinit que ce qui change.
+   Toutes ses règles commencent par .t-kraft, la classe que le site pose sur la page : ainsi elles l'emportent sur celles du cœur.
+   Le plus simple est de redéfinir les variables de la palette, puis de retoucher quelques formes. */
+.t-kraft { --cran: 0px; --papier: #e9dcc3; --sol: var(--papier); --sol-2: #dccba8; --sol-3: #b9a37a; --sur-sol: #2a2118; --doux: #5a4a36; --eclat: var(--commune); --voile: #f3ead8; --encre: #2a2118; background: #f7f1e4; }
+.t-kraft .tete { border-bottom: 3px solid #2a2118; }
+.t-kraft :is(button, .btn), .t-kraft .une .btn { border-radius: 0; box-shadow: none; margin-bottom: 0; background: #2a2118; color: #fff; }
+.t-kraft :is(button, .btn):hover, .t-kraft .une .btn:hover { transform: none; box-shadow: none; background: var(--commune); }
+.t-kraft .une .creux { background: none; color: #2a2118; border: 2px solid #2a2118; }
+.t-kraft .acces a { border-radius: 0; box-shadow: none; background: #2a2118; color: #fff; }
+.t-kraft .acces a:hover { transform: none; box-shadow: none; background: var(--commune); }
+.t-kraft .vue, .t-kraft :is(li, a):hover .vue { border-radius: 0; box-shadow: none; transform: none; }
+.kraft-date { margin: 0; font: 500 .84rem/1.4 var(--mono); color: var(--doux); }
+@media (max-width: 56rem) { .kraft-date { display: none; } }

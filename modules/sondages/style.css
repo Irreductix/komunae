@@ -1,0 +1,11 @@
+.avis-une { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .8rem 2rem; margin-top: var(--air); padding: 1.1rem 1.3rem; border-radius: 14px; background: var(--voile); }
+.avis-une p { margin: 0; }
+.avis-une .date { display: block; margin-bottom: .1rem; }
+.avis-une strong { font-stretch: 112%; font-size: 1.2rem; line-height: 1.25; }
+.avis .choix { padding-block: .5rem; }
+.resultats-s { list-style: none; padding: 0; margin: 0 0 .6rem; max-width: 34rem; }
+.resultats-s li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem 1rem; padding: .55rem 0; }
+.resultats-s b { font: 600 .95rem var(--mono); }
+.resultats-s svg { grid-column: 1 / -1; width: 100%; height: 8px; border-radius: 4px; }
+.resultats-s rect { fill: var(--commune); }
+.resultats-s .fond-s { fill: var(--voile); }

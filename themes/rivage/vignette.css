@@ -1,0 +1,4 @@
+.v-rivage { background: linear-gradient(165deg, var(--vive-2), var(--commune) 46%, var(--nuit) 78%); }
+.v-rivage i:nth-child(1) { inset: 7% 5% 26% 5%; border: 1px solid rgba(255, 255, 255, .8); border-bottom: 0; border-radius: 6px 6px 0 0; }
+.v-rivage i:nth-child(2) { left: 29%; top: 50%; width: 42%; height: .8rem; background: #fff; border-radius: 99px; }
+.v-rivage i:nth-child(3) { left: -6%; bottom: -34%; width: 46%; height: 60%; background: var(--nuit); border-radius: 50%; box-shadow: 3.6rem .5rem 0 .1rem var(--nuit), 7.2rem -.1rem 0 .3rem var(--nuit), 10.6rem .4rem 0 0 var(--nuit); }

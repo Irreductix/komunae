@@ -1,0 +1,38 @@
+.fond-une { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.t-horizon { --cran: 0px; background: var(--nuit); }
+.t-horizon main { background: #fff; }
+.t-horizon :is(h1, h2, h3) { font-stretch: 100%; letter-spacing: -.022em; }
+.t-horizon .une h1 { font-stretch: 100%; font-weight: 750; letter-spacing: -.04em; }
+.t-horizon .intitule h1 { font-stretch: 100%; font-weight: 750; }
+.t-horizon .une:has(.fond-une) { --sol: var(--nuit); --sur-sol: #fff; --doux: #e7ebf2; --eclat: var(--vive); --sol-3: var(--nuit-3); background: var(--nuit); color: #fff; }
+.t-horizon .une:has(.fond-une)::before { display: block; inset: 0; background: linear-gradient(90deg, rgba(8, 12, 20, .74) 0%, rgba(8, 12, 20, .42) 36%, rgba(8, 12, 20, 0) 68%), linear-gradient(180deg, rgba(8, 12, 20, .55) 0%, rgba(8, 12, 20, .08) 34%, rgba(8, 12, 20, .72) 100%); }
+.t-horizon .une:has(.fond-une)::after, .t-horizon .une:has(.fond-une) .territoire { display: none; }
+.t-horizon .une:has(.fond-une) > .large { align-items: flex-end; min-height: clamp(32rem, 46vw, 48rem); padding-block: 8rem 6.6rem; }
+.t-horizon .une:has(.fond-une) .une-texte { width: min(100%, 52rem); }
+.t-horizon .une:has(.fond-une) h1 { text-shadow: 0 2px 34px rgba(0, 0, 0, .4); }
+.t-horizon:has(.fond-une) .tete { position: relative; z-index: 6; background: none; --sol-colle: var(--nuit); --sur-sol: #fff; --eclat: var(--vive); }
+.t-horizon:has(.fond-une) main { margin-top: -4.5rem; }
+.t-horizon :is(button, .btn), .t-horizon .une .btn, .t-horizon .signaler .btn { border-radius: 999px; margin-bottom: 0; box-shadow: 0 10px 24px -12px rgba(8, 12, 20, .55); }
+.t-horizon :is(button, .btn):hover, .t-horizon .une .btn:hover, .t-horizon .signaler .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -14px rgba(8, 12, 20, .6); }
+.t-horizon :is(button, .btn):active, .t-horizon .une .btn:active, .t-horizon .signaler .btn:active { transform: none; box-shadow: 0 6px 14px -10px rgba(8, 12, 20, .6); }
+.t-horizon .une:has(.fond-une) .creux { background: rgba(255, 255, 255, .14); border: 1.5px solid rgba(255, 255, 255, .75); color: #fff; backdrop-filter: blur(8px); }
+.t-horizon .acces { margin-top: -3rem; }
+.t-horizon .acces a { background: #fff; color: var(--encre); border-radius: 18px; min-height: 4.8rem; box-shadow: 0 18px 44px -24px rgba(8, 12, 20, .5), 0 0 0 1px rgba(8, 12, 20, .06); font-stretch: 100%; }
+.t-horizon .acces a::after { background: var(--commune); }
+.t-horizon .acces a:hover { transform: translateY(-4px); box-shadow: 0 26px 52px -24px rgba(8, 12, 20, .55), 0 0 0 1px rgba(8, 12, 20, .06); }
+.t-horizon .acces a:active { transform: none; }
+.t-horizon .semaine ol { border: 0; border-radius: 20px; box-shadow: 0 0 0 1px var(--filet), 0 22px 48px -34px rgba(8, 12, 20, .4); }
+.t-horizon .semaine li { border-left: 1px solid var(--filet); }
+.t-horizon .semaine li:first-child { border-left: 0; }
+.t-horizon :is(.semaine b, .agenda b) { font-stretch: 100%; }
+.t-horizon :is(.tetiere, .village, .fiches li) { background-image: linear-gradient(90deg, var(--commune) 3rem, transparent 3rem); background-size: 100% 4px; }
+.t-horizon .vue { border-radius: 18px; box-shadow: 0 18px 40px -26px rgba(8, 12, 20, .55); }
+.t-horizon :is(li, a):hover .vue { transform: translateY(-4px); box-shadow: 0 26px 46px -26px rgba(8, 12, 20, .6); }
+.t-horizon :is(.prochains, .signaler) { border-radius: 22px; }
+.t-horizon .prochains.large { border-radius: 0; }
+@media (max-width: 56rem) {
+  .t-horizon:has(.fond-une) .tete { background: var(--nuit); }
+  .t-horizon:has(.fond-une) main { margin-top: 0; }
+  .t-horizon .une:has(.fond-une) > .large { min-height: 70vh; padding-block: 3rem 5.4rem; }
+  .t-horizon .une:has(.fond-une)::before { background: linear-gradient(180deg, rgba(8, 12, 20, .3) 0%, rgba(8, 12, 20, .42) 34%, rgba(8, 12, 20, .88) 100%); }
+}

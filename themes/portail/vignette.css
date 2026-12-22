@@ -1,0 +1,4 @@
+.v-portail { background: linear-gradient(var(--nuit) 0 60%, var(--voile) 60%); }
+.v-portail i:nth-child(1) { left: 9%; top: 20%; width: 56%; height: 1.1rem; background: #fff; border-radius: 5px; }
+.v-portail i:nth-child(2) { left: 68%; top: 20%; width: 16%; height: 1.1rem; background: var(--vive); border-radius: 5px; }
+.v-portail i:nth-child(3) { left: 9%; bottom: 9%; width: 1.7rem; height: 1.7rem; background: #fff; border-radius: 4px; box-shadow: 0 0 0 1px var(--trait), 2.15rem 0 0 #fff, 2.15rem 0 0 1px var(--trait), 4.3rem 0 0 #fff, 4.3rem 0 0 1px var(--trait), 6.45rem 0 0 #fff, 6.45rem 0 0 1px var(--trait); }

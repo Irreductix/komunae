@@ -1,0 +1,4 @@
+.v-fronton { background: #fff; box-shadow: inset 0 0 0 1px var(--filet); }
+.v-fronton i:nth-child(1) { left: 34%; top: 11%; width: 32%; height: .75rem; background: var(--encre); border-radius: 2px; }
+.v-fronton i:nth-child(2) { left: 18%; top: 31%; width: 1.3rem; height: .2rem; background: var(--commune); box-shadow: 1.7rem 0 0 var(--vive-2), 3.4rem 0 0 var(--nuit), 5.1rem 0 0 var(--vive-3); }
+.v-fronton i:nth-child(3) { left: 0; top: 44%; width: 100%; height: 48%; background: linear-gradient(200deg, var(--vive), var(--commune)); clip-path: polygon(0 0, 12% 0, 25% 14%, 29% 0, 100% 0, 100% 74%, 77% 100%, 61% 86%, 0 86%); }

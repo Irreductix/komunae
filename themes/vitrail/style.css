@@ -1,0 +1,25 @@
+/* Thème « Vitrail » : la photo reste en place derrière le haut de page pendant que la page défile. */
+.t-vitrail .tete { --sol: #fff; --sol-3: var(--trait); --sur-sol: var(--encre); --eclat: var(--commune); border-bottom: 1.5px solid var(--filet); }
+.entree-vitrail { position: relative; --sol: var(--nuit); --sur-sol: #fff; --eclat: var(--vive); --sol-3: var(--nuit-3); background: var(--nuit); color: #fff; text-align: center; clip-path: inset(0); }
+/* la photo est fixée à la fenêtre, et la découpe du haut de page ne la laisse voir que là */
+.vitrail-fond img { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.entree-vitrail::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(8, 12, 20, .64); }
+.entree-vitrail > .large { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; padding-block: clamp(3rem, 5.5vw, 6rem) clamp(3.4rem, 6vw, 6.6rem); }
+.vitrail-blason { width: auto; height: clamp(4rem, 6vw, 6.4rem); margin-bottom: 1rem; filter: drop-shadow(0 4px 18px rgba(0, 0, 0, .45)); }
+.entree-vitrail h1 { margin: 0; text-transform: uppercase; letter-spacing: .01em; }
+.entree-vitrail .court { font-size: min(clamp(3rem, 6vw, 6.4rem), calc(80vw / var(--mot, 6) / 0.8)); }
+.entree-vitrail .moyen { font-size: min(clamp(2.3rem, 4.4vw, 4.8rem), calc(80vw / var(--mot, 6) / 0.8)); }
+.entree-vitrail .long { font-size: min(clamp(1.7rem, 3.2vw, 3.6rem), calc(80vw / var(--mot, 6) / 0.8)); line-height: 1.05; }
+.vitrail-etat { margin: .7rem 0 0; font: 500 .95rem/1.4 var(--mono); }
+.chercher-vitrail { display: flex; width: min(100%, 40rem); margin: 1.6rem 0 2.2rem; border-radius: 6px; background: #fff; }
+.chercher-vitrail input { flex: 1; min-width: 0; padding: .9rem 1.2rem; border: 0; background: none; color: #14171c; font-size: 1.08rem; }
+.chercher-vitrail button { --cran: 0px; margin: .32rem; padding-inline: 1.2rem; box-shadow: none; }
+.vitrail-liens { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem .7rem; max-width: 62rem; margin: 0 0 .9rem; padding: 0; list-style: none; }
+.vitrail-liens a { display: block; padding: .42rem 1rem; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 1.02rem; transition: transform .15s; }
+.vitrail-liens a:hover { transform: translateY(-2px); }
+.vitrail-liens.pleins a { background: var(--vive); color: var(--nuit); }
+.vitrail-liens.clairs a { background: #fff; color: #14171c; }
+.t-vitrail main > .entree-vitrail + * { margin-top: clamp(1.6rem, 3vw, 3.2rem); }
+@media (max-width: 56rem) {
+  .vitrail-liens a { font-size: .95rem; padding: .4rem .8rem; }
+}

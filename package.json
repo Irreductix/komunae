@@ -1,0 +1,17 @@
+{
+  "name": "komunae",
+  "private": true,
+  "license": "EUPL-1.2",
+  "description": "Modules de ceux qui écrivent le logiciel : mise en forme du code et épreuves. Le site lui-même n'a besoin que de PHP.",
+  "scripts": {
+    "forme": "prettier --write \"app/*.php\" \"modules/*/*.php\" \"themes/*/*.php\" \"exemples/*/*/*.php\" \"tests/*.php\"",
+    "forme-verifier": "prettier --check \"app/*.php\" \"modules/*/*.php\" \"themes/*/*.php\" \"exemples/*/*/*.php\" \"tests/*.php\"",
+    "accessibilite": "node tests/audit-accessibilite.mjs",
+    "epreuves": "node tests/epreuve.mjs && node tests/epreuve-reseau.mjs && node tests/epreuve-maj.mjs && node tests/epreuve-vitrine.mjs && node tests/epreuve-diffusion.mjs && node tests/epreuve-sauvegarde.mjs && node tests/epreuve-modules.mjs && node tests/epreuve-finitions.mjs && node tests/epreuve-contrat.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "@prettier/plugin-php": "^0.26.0",
+    "prettier": "^3.10.3"
+  }
+}
