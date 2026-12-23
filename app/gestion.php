@@ -237,7 +237,12 @@ function g(string $titre, string $corps, string $actif = '', bool $nu = false): 
     } elseif ($type === 'vitrine') {
         $menu = [
             'La vitrine' => ['' => 'Demandes', 'apercus' => 'Aperçus'],
-            'Réglages' => ['reglages' => 'Réglages', 'comptes' => 'Comptes', 'sauvegarde' => 'Sauvegarde'],
+            'Réglages' => [
+                'reglages' => 'Réglages',
+                'comptes' => 'Comptes',
+                'securite' => 'Sécurité',
+                'sauvegarde' => 'Sauvegarde',
+            ],
         ];
         $pourTous = [''];
         $ico = ['' => 'demandes'];

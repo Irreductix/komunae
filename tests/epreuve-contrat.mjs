@@ -44,6 +44,14 @@ verifier('le cœur ne nomme aucun module ni aucun thème', cites.length === 0, c
   verifier('ce dont le site de présentation se sert existe toujours', !perdus.length && ['pageDuSite(', 'gabaritDuSite(', 'accueilDuSite('].every(n => accueil.includes(n)), perdus.join(' '));
 }
 const feuille = lire(racine, 'assets/style.css');
+{ // les écrans communs s'ouvrent dans les trois espaces : mairie, communauté de communes, site de présentation. Un seul oubli, et un bouton y mène à « Page introuvable »
+  const manque = [];
+  for (const [f, d] of [['gestion.php', 'function gestion('], ['reseau.php', 'function consoleReseau('], ['vitrine.php', 'function consoleVitrine(']]) {
+    const code = lire(racine, 'app', f), routes = code.slice(code.indexOf('match (true)', code.indexOf(d)), code.indexOf('gErreur()', code.indexOf(d)));
+    for (const p of ['confirmer', 'securite', 'comptes', 'moi', 'double', 'mode', 'sortir', 'reglages', 'signature', 'sauvegarde']) if (!routes.includes(`$p === '${p}'`)) manque.push(f + ' : ' + p);
+  }
+  verifier('les écrans communs existent dans les trois espaces', !manque.length, manque.join(', '));
+}
 verifier('la feuille du cœur ne porte les règles d\'aucun thème', !/\.t-[a-z]+[ .:{]/.test(feuille), (feuille.match(/\.t-[a-z]+/g) || []).slice(0, 3).join(' '));
 verifier('ni celle de l\'espace mairie leurs vignettes', !/\.v-[a-z]+ /.test(lire(racine, 'assets/gestion.css')));
 for (const m of modules) {

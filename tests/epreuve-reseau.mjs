@@ -156,6 +156,12 @@ try {
   r = await m.poster('/gestion/contenus/' + pc, { titre: 'Déchetteries', texte: 'Fermées le lundi.' }); r = await h.demander('/bechy/vie-pratique/dechetteries'); verifier('correction visible dans la commune', r.code === 200 && r.texte.includes('Fermées le lundi'), r.code);
   r = await m.poster('/gestion/contenus/' + pc, { faire: 'supprimer' }); r = await h.demander('/bechy/vie-pratique/dechetteries'); verifier('page commune retirée partout', r.code === 404, r.code);
 
+  // Aucun lien de cet espace ne mène à une page introuvable
+  {
+    const vus = new Set(['/gestion']), morts = [];
+    for (const c of vus) { const x = await m.demander(c); if (x.code >= 400) morts.push(c + ' ' + x.code); for (const [, l] of x.texte.matchAll(/href="(\/gestion[^"#]*)/g)) if (vus.size < 150) vus.add(l.replaceAll('&amp;', '&')); }
+    verifier('aucun lien mort dans l\'espace de gestion', vus.size >= 8 && !morts.length, vus.size + ' pages, ' + morts.join(', '));
+  }
   const erreurs = journal.split('\n').filter(l => /PHP (Warning|Notice|Fatal|Deprecated)|Uncaught|Error:|Exception/.test(l));
   verifier('aucune erreur PHP', erreurs.length === 0, '\n' + [...new Set(erreurs)].slice(0, 6).join('\n'));
 } finally {

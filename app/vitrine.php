@@ -662,11 +662,19 @@ function consoleVitrine(array $v, bool $post): never
         http_response_code(403);
         g('Réservé aux responsables', '<p>Votre compte ne permet pas d\'ouvrir cette page.</p>');
     }
+    if (doubleAttendue($moi) && !in_array($p, ['double', 'sortir', 'mode'], true)) {
+        dire(
+            'L\'équipe demande à chacun de protéger son compte par un code sur son téléphone. Deux minutes suffisent.',
+        );
+        aller('gestion/double');
+    }
     if ($moi['role'] === 'responsable' && adresseSite() === '' && origine() !== '') {
         regler('url_site', origine());
     }
     match (true) {
         $p === '' => vDemandes($post),
+        $p === 'securite' => gSecurite($post),
+        $p === 'confirmer' => gConfirmer($post),
         $p === 'sortir' && $post => sortir(),
         $p === 'moi' => gMoi($post),
         $p === 'double' => gDouble($post),

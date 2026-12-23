@@ -163,6 +163,12 @@ try {
   await m.poster('/gestion/annuaire/' + idf, { faire: 'supprimer' }, '/gestion/annuaire/' + idf); verifier('fiche supprimée', sql("SELECT count(*) FROM fiches WHERE nom='Club de football'")[0][0] === 0);
   await m.poster('/gestion/modules', { faire: 'eteindre', module: 'annuaire' }); r = await h.demander('/annuaire'); verifier('module éteint : la page disparaît, les fiches restent', r.code === 404 && sql('SELECT count(*) FROM fiches')[0][0] === 2, r.code);
 
+  // Aucun lien de cet espace ne mène à une page introuvable
+  {
+    const vus = new Set(['/gestion']), morts = [];
+    for (const c of vus) { const x = await m.demander(c); if (x.code >= 400) morts.push(c + ' ' + x.code); for (const [, l] of x.texte.matchAll(/href="(\/gestion[^"#]*)/g)) if (vus.size < 150) vus.add(l.replaceAll('&amp;', '&')); }
+    verifier('aucun lien mort dans l\'espace de gestion', vus.size >= 15 && !morts.length, vus.size + ' pages, ' + morts.join(', '));
+  }
   const erreurs = journal.split('\n').filter(l => /PHP (Warning|Notice|Fatal|Deprecated)|Uncaught|Error:|Exception/.test(l));
   verifier('aucune erreur PHP', erreurs.length === 0, '\n' + [...new Set(erreurs)].slice(0, 6).join('\n'));
 } catch (x) { ko++; console.log('ARRÊT', x.message, '\n' + journal.split('\n').filter(l => /PHP|Uncaught|Stack|#\d/.test(l)).slice(0, 8).join('\n')); } finally {

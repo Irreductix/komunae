@@ -154,6 +154,30 @@ try {
   r = await h.demander('/orphelin/'); verifier('site sans installation fermé', r.code === 404 && !r.texte.includes('Quelle est votre commune') && !r.texte.includes('name="mdp"'), r.code);
   r = await h.poster('/orphelin/', { etape: 'creer', code: '57708', nom: 'Intrus', courriel: 'intrus@exemple.fr', mdp: 'une phrase assez longue' }, '/'); verifier('personne ne s\'y fait un compte', r.code === 404 && sql(join(dossier, 'sites', 'orphelin', 'komunae.sqlite'), 'SELECT count(*) FROM comptes')[0][0] === 0, r.code);
 
+  // Aucun lien de cet espace ne mène à une page introuvable
+  {
+    const vus = new Set(['/gestion']), morts = [];
+    for (const c of vus) { const x = await e.demander(c); if (x.code >= 400) morts.push(c + ' ' + x.code); for (const [, l] of x.texte.matchAll(/href="(\/gestion[^"#]*)/g)) if (vus.size < 150) vus.add(l.replaceAll('&amp;', '&')); }
+    verifier('aucun lien mort dans l\'espace de gestion', vus.size >= 8 && !morts.length, vus.size + ' pages, ' + morts.join(', '));
+  }
+  // Un geste protégé plus d'un quart d'heure après la connexion : le mot de passe est redemandé, puis le geste passe
+  {
+    const seance = join(dossier, 'sessions', 'sess_' + e.biscuits.komunae), vieillir = () => writeFileSync(seance, readFileSync(seance, 'utf8').replace(/confirme\|i:\d+;/, 'confirme|i:1;'));
+    const boite = { faire: 'boite', b_adresse: 'contact@exemple.fr', b_hote: 'smtp.exemple.fr', b_port: '465', b_identifiant: '', b_mdp: 'secret-de-la-boite' }, enregistree = () => sql(racineBd, "SELECT valeur FROM reglages WHERE cle='boite'")[0]?.[0] || '';
+    vieillir(); r = await e.poster('/gestion/reglages', boite); verifier('boîte d\'envoi : le mot de passe est redemandé, rien n\'est enregistré', r.code === 303 && r.vers === '/gestion/confirmer' && !enregistree(), `${r.code} ${r.vers}`);
+    r = await e.demander('/gestion/confirmer'); verifier('l\'écran qui le redemande s\'affiche', r.code === 200 && r.texte.includes('name="mdp"'), r.code);
+    if (r.code === 200) {
+      r = await e.poster('/gestion/confirmer', { mdp: 'pas le bon' }); verifier('mauvais mot de passe refusé ici aussi', r.code === 422, r.code);
+      r = await e.poster('/gestion/confirmer', { mdp: 'une phrase assez longue' }); verifier('le bon ramène aux réglages', r.code === 303 && r.vers === '/gestion/reglages#boite', `${r.code} ${r.vers}`);
+      r = await e.poster('/gestion/reglages', boite); verifier('ensuite la boîte s\'enregistre', r.vers === '/gestion/reglages#boite' && enregistree().includes('smtp.exemple.fr'), r.vers);
+      vieillir(); r = await e.poster('/gestion/comptes', { faire: 'inviter', nom: 'Une collègue', courriel: 'collegue@exemple.fr', role: 'redacteur' }); verifier('comptes : redemandé aussi', r.vers === '/gestion/confirmer', r.vers);
+      vieillir(); r = await e.poster('/gestion/securite', { double_exigee: 'libre', mdp_longueur: '14' }); verifier('règles de sécurité : redemandé aussi', r.vers === '/gestion/confirmer', `${r.code} ${r.vers}`);
+      await e.poster('/gestion/confirmer', { mdp: 'une phrase assez longue' }); await e.poster('/gestion/securite', { double_exigee: 'libre', mdp_longueur: '14' }); verifier('puis elles s\'enregistrent', sql(racineBd, "SELECT valeur FROM reglages WHERE cle='mdp_longueur'")[0]?.[0] === '14');
+      sql(racineBd, "INSERT INTO reglages VALUES ('double_exigee','\"tous\"') ON CONFLICT(cle) DO UPDATE SET valeur=excluded.valeur");
+      r = await e.demander('/gestion/reglages'); verifier('la double authentification exigée l\'est vraiment', r.code === 303 && r.vers === '/gestion/double', `${r.code} ${r.vers}`);
+      sql(racineBd, "UPDATE reglages SET valeur='\"libre\"' WHERE cle='double_exigee'");
+    }
+  }
   { const f = new FormData(); f.set('jeton', 'perime'); f.set('code', '57708'); r = await h.demander('/', { method: 'POST', body: f }); verifier('jeton périmé : la page garde l\'habillage du site', r.code === 403 && r.texte.includes('La page a expiré') && r.texte.includes('class="vitrine"') && !r.texte.includes('Mairie'), r.code); }
   r = await h.demander('/nimporte'); verifier('adresse inconnue', r.code === 404, r.code);
   r = await h.demander('/robots.txt'); verifier('robots de la vitrine', r.texte.includes('Disallow: /gestion') && !r.texte.includes('Disallow: /\n'));
