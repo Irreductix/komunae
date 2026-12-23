@@ -40,19 +40,14 @@ function envoyer(string $a, string $sujet, string $texte, array $plus = [], bool
     $hote = preg_replace('/^www\./', '', (string) parse_url($site, PHP_URL_HOST));
     $de = courrielValide($x = reglage('expediteur', '')) ? $x : "ne-pas-repondre@$hote";
     $boite = boiteDuSite();
-    $nom = reglage('type') ? (string) reglage('nom') : 'Mairie ' . de(reglage('nom'));
-    $texte .=
-        "\n\n-- \nSite " .
-        de(reglage('nom')) .
-        "\n$site\n" .
-        ($boite
-            ? 'Ce message est envoyé automatiquement par le site.'
-            : "Ce message est envoyé automatiquement, n'y répondez pas.");
+    require_once RACINE . '/app/signature.php';
+    $nom = nomDuSite();
+    [$tetes, $corps, $simple] = composerCourriel($texte, (bool) $boite); // en texte et mis en page, avec la signature de la commune
     $parti = false;
     if ($d = getenv('KOMUNAE_COURRIELS')) {
         $parti = (bool) file_put_contents(
             $d . '/' . sprintf('%.4f', microtime(true)) . '-' . bin2hex(random_bytes(3)) . '.txt',
-            "De : $de\nÀ : $a\nSujet : $sujet\n\n$texte",
+            "De : $de\nÀ : $a\nSujet : $sujet\n\n$simple",
         );
     }
     // essais : on écrit au lieu d'envoyer
@@ -60,7 +55,7 @@ function envoyer(string $a, string $sujet, string $texte, array $plus = [], bool
         if ($boite) {
             // par la boîte de la mairie : le courriel arrive, là où celui de l'hébergeur finit souvent dans les indésirables
             require_once RACINE . '/app/boite.php';
-            $e = envoyerParBoite($boite, $a, $nom, $sujet, $texte, $plus);
+            $e = envoyerParBoite($boite, $a, $nom, $sujet, $corps, $tetes + $plus);
             $parti = $e === '';
             $GLOBALS['komunae_boite_erreur'] = $e;
             if ($e !== (string) reglage('boite_erreur', '')) {
@@ -71,14 +66,13 @@ function envoyer(string $a, string $sujet, string $texte, array $plus = [], bool
             $courrier = [
                 $a,
                 mb_encode_mimeheader($sujet, 'UTF-8', 'B', "\r\n"),
-                chunk_split(base64_encode($texte)),
+                $corps,
                 [
                     'From' => mb_encode_mimeheader($nom, 'UTF-8', 'B') . " <$de>",
-                    'MIME-Version' => '1.0',
-                    'Content-Type' => 'text/plain; charset=UTF-8',
-                    'Content-Transfer-Encoding' => 'base64',
                     'Auto-Submitted' => 'auto-generated',
-                ] + $plus,
+                ] +
+                $tetes +
+                $plus,
             ];
             // l'adresse de retour est celle de l'expéditeur : sans elle, bien des boîtes jettent le courriel ; quelques hébergeurs la refusent
             $parti = @mail(...[...$courrier, '-f' . $de]) || @mail(...$courrier);

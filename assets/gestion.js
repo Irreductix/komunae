@@ -62,6 +62,19 @@ if (f) {
     for (const b of f.querySelectorAll('.palettes button')) b.addEventListener('click', rafraichir);
   }
 }
+// Signature des courriels : l'aperçu suit la frappe. Rien n'est enregistré avant le bouton.
+const sig = document.querySelector('[data-signature]');
+if (sig) {
+  let tard;
+  sig.addEventListener('input', () => {
+    clearTimeout(tard);
+    tard = setTimeout(() => {
+      const a = new URLSearchParams({ s_essai: '1' });
+      for (const c of sig.querySelectorAll('[name^=s_]:not([type=file])')) if (c.type !== 'checkbox' || c.checked) a.set(c.name, c.value);
+      sig.querySelector('iframe').contentWindow.location.replace(`${sig.dataset.signature}?${a}`);
+    }, 300);
+  });
+}
 // Apparence : les réglages sont rangés par volets, un seul ouvert à la fois. Le dernier ouvert se rouvre après l'enregistrement.
 const volets = [...document.querySelectorAll('.volet')], onglets = [...document.querySelectorAll('.onglets a')];
 if (volets.length && onglets.length) {

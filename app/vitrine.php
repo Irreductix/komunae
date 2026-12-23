@@ -674,6 +674,7 @@ function consoleVitrine(array $v, bool $post): never
         $p === 'comptes' => gComptes($post),
         $p === 'apercus' => vApercus($post),
         $p === 'reglages' => vReglages($post),
+        $p === 'signature' => gSignature(),
         $p === 'sauvegarde' => gSauvegarde($post),
         default => gErreur(),
     };

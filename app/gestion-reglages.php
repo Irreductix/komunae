@@ -47,6 +47,12 @@ function gCourriels(bool $post): never
 {
     g('Courriels', courrielsDuSite($post, 'gestion/courriels'), 'courriels');
 }
+/** L'aperçu de la signature, dans le cadre de cette page. */
+function gSignature(): never
+{
+    require_once RACINE . '/app/signature.php';
+    signatureApercu();
+}
 function courrielsDuSite(bool $post, string $retour): string
 {
     if ($post && in_array($x = champ('faire'), ['url', 'expediteur', 'essai'], true)) {
@@ -75,6 +81,21 @@ function courrielsDuSite(bool $post, string $retour): string
             }
         }
         aller("$retour#courriels");
+    }
+    require_once RACINE . '/app/signature.php';
+    if ($post && in_array(champ('faire'), ['signature', 'signature-essai'], true)) {
+        $dit = signatureEnregistree();
+        if (champ('faire') === 'signature-essai') {
+            $dit .= envoyer(
+                compte()['courriel'],
+                'Essai de la signature',
+                "Bonjour,\n\nVoici à quoi ressemblent les courriels du site, avec leur signature.",
+            )
+                ? ' Un essai vient de partir vers ' . compte()['courriel'] . '.'
+                : ' Mais l\'essai n\'est pas parti : vérifiez les réglages d\'envoi, sur cette page.';
+        }
+        dire($dit);
+        aller("$retour#signature");
     }
     if ($post && in_array(champ('faire'), ['boite', 'boite-non'], true)) {
         confirmationExigee("$retour#boite"); // qui tient la boîte d'envoi lit les liens « mot de passe oublié »
@@ -207,7 +228,7 @@ function courrielsDuSite(bool $post, string $retour): string
         }
         $s .= '</tbody></table>';
     }
-    return $s;
+    return $s . signatureReglages();
 }
 
 function gReglages(bool $post): never
@@ -430,6 +451,7 @@ function export(): never
         $s .= '</ul>';
     }
     $img(reglage('blason'));
+    $img(reglage('signature')['image'] ?? null);
     foreach (lignes('SELECT fichier FROM photos') as $p) {
         $img($p['fichier']);
     }

@@ -288,6 +288,7 @@ td.actions > * { display: inline-block; vertical-align: middle; margin: .15rem .
 .ferme th, .ferme td { color: var(--gris); }
 .journal td { padding-block: .4rem; font-size: .92rem; }
 .journal td:first-child { white-space: nowrap; color: var(--gris); }
+@container carte (max-width: 40rem) { .journal td:nth-child(2) { overflow-wrap: anywhere; } .journal td:first-child { white-space: normal; } } /* dans une carte étroite, le tableau reste dans son cadre */
 caption { text-align: left; font-weight: 650; padding-bottom: .3rem; }
 .succes { overflow-wrap: anywhere; }
 p.faute { padding-bottom: 1rem; font-weight: 650; }
@@ -468,7 +469,7 @@ a.btn.second { color: var(--g-lien, var(--commune)); }
 .rangee { display: flex; flex-wrap: wrap; align-items: stretch; gap: 1.2rem; }                      /* deux ou trois cartes : côte à côte, à la même hauteur */
 .rangee > .carte { flex: 1 1 min(100%, 25rem); min-width: 0; }
 .rangee > .large { flex: 2.4 1 min(100%, 40rem); }
-.rangee.pile { display: block; columns: 3 25rem; column-gap: 1.2rem; margin-bottom: -1.2rem; }    /* davantage : des colonnes remplies au plus juste */
+.rangee.pile { display: block; columns: 3 25rem; column-gap: 1.2rem; }    /* davantage : des colonnes remplies au plus juste */
 .rangee.pile > .carte { break-inside: avoid; margin-bottom: 1.2rem; }
 .bord { align-items: stretch; }
 .modules { display: flex; flex-wrap: wrap; }
@@ -501,6 +502,12 @@ a.btn.second { color: var(--g-lien, var(--commune)); }
   form.etroit:not(.en-ligne) { columns: 3; }
   form.etroit:has(> h2):not(:has(> h2:nth-of-type(3))) > h2 { break-before: column; margin-top: 0; } /* trois parties : trois colonnes */
 }
+
+/* Signature des courriels : le formulaire à gauche, le courriel tel qu'il arrivera à droite */
+.signature-g { display: grid; gap: 1.4rem clamp(1.4rem, 3vw, 3.4rem); }
+.signature-g > div > :last-child { margin-bottom: 0; }
+.signature-g iframe { width: 100%; height: 34rem; border: 1px solid var(--g-trait, var(--filet)); border-radius: 12px; background: #eef0f2; }
+@container carte (min-width: 52rem) { .signature-g { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); } .signature-g iframe { height: 100%; min-height: 34rem; } }
 
 /* ---------- Le menu se replie sur le côté : il ne garde que ses dessins ---------- */
 .cote-g .replier-g { display: flex; align-items: center; gap: .7rem; width: 100%; margin-top: 1rem; padding: .5rem .6rem; border: 0; border-radius: 9px; background: none; color: #878c9b; font-size: .88rem; font-weight: 550; text-align: left; box-shadow: none; cursor: pointer; }

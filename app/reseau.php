@@ -166,6 +166,7 @@ function consoleReseau(array $v, bool $post): never
         $p === 'sites' && $post => rSites(),
         $p === 'partage' => rPartage($id, $post),
         $p === 'reglages' => rReglages($post),
+        $p === 'signature' => gSignature(),
         $p === 'rendu' && $post => rendu(),
         $p === 'sauvegarde' => gSauvegarde($post),
         $p === 'contenus' => rContenus($id, ($v[1] ?? '') === 'nouvelle', $post),

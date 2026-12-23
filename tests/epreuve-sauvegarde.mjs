@@ -73,7 +73,15 @@ if (cert) {
   boites.push(tls.createServer({ key: cert[0], cert: cert[1] }, s => parler(s, true, null)).listen(PT, '127.0.0.1'));
   boites.push(createServer(s => parler(s, true, tls.createSecureContext({ key: cert[0], cert: cert[1] }))).listen(PU, '127.0.0.1'));
 } else console.log('Pas de certificat d\'essai sur ce poste : les envois chiffrés ne sont pas joués.');
-const lettre = x => { const [tetes, ...c] = x.corps.split('\n\n'); const t = Object.fromEntries(tetes.split('\n').filter(l => /^[A-Za-z-]+: /.test(l)).map(l => [l.slice(0, l.indexOf(':')), l.slice(l.indexOf(':') + 2)])); const mime = v => v.replace(/=\?UTF-8\?B\?([^?]*)\?=/g, (_, b) => Buffer.from(b, 'base64').toString()); return { de: mime(t.From || ''), a: t.To, sujet: mime(t.Subject || ''), texte: Buffer.from(c.join(''), 'base64').toString(), tetes: t }; };
+const lettre = x => { const [tetes, ...c] = x.corps.split('\n\n'); const t = Object.fromEntries(tetes.split('\n').filter(l => /^[A-Za-z-]+: /.test(l)).map(l => [l.slice(0, l.indexOf(':')), l.slice(l.indexOf(':') + 2)])); const mime = v => v.replace(/=\?UTF-8\?B\?([^?]*)\?=/g, (_, b) => Buffer.from(b, 'base64').toString()); return { de: mime(t.From || ''), a: t.To, sujet: mime(t.Subject || ''), ...parties(t['Content-Type'] || '', c.join('\n\n')), tetes: t }; };
+// Un courriel a plusieurs parties, parfois l'une dans l'autre : on rend le texte, la version mise en page et l'image, comme une messagerie
+function parties(type, corps, s = { texte: '', page: '', image: null }) {
+  const coupe = type.match(/boundary="([^"]+)"/)?.[1];
+  if (coupe) { for (const p of corps.split('--' + coupe).slice(1, -1)) { const [t, ...c] = p.replace(/^\n/, '').split('\n\n'); parties(t.match(/^Content-Type: (.*)$/m)?.[1] || '', c.join('\n\n'), s); if (/^Content-ID: <blason@komunae>$/m.test(t)) s.cid = true; } return s; }
+  const o = Buffer.from(corps, 'base64');
+  if (type.startsWith('text/plain')) s.texte = o.toString(); else if (type.startsWith('text/html')) s.page = o.toString(); else if (type.startsWith('image/')) s.image = o;
+  return s;
+}
 
 try {
   for (const b of [B, B2]) for (let i = 0; i < 40; i++) { try { await fetch(b); break; } catch { await new Promise(r => setTimeout(r, 100)); } }
@@ -105,6 +113,32 @@ try {
   t = await m.faire('/gestion/reglages', { ...boite, b_hote: 'smtp.exemple.fr/../x' }); verifier('nom de serveur tordu refusé', t.includes('smtp.exemple.fr') && sql("SELECT valeur FROM reglages WHERE cle='boite'")[0][0] === avant, t);
   const garde = php1('require "app/noyau.php"; require "app/boite.php"; $x = boiteOuvrir(["hote" => "127.0.0.1", "port" => 465, "identifiant" => "a", "mdp" => "b"]); echo json_encode([is_string($x) && str_contains($x, "introuvable"), boiteMode(2525), hotePublic("10.0.0.5"), hotePublic("192.168.1.1"), hotePublic("smtp.exemple.fr.")]);').stdout;
   verifier('la boîte ne sert pas à joindre le réseau interne', garde === '[true,null,null,null,null]', garde);
+
+  // La signature
+  l = lettre(recus[0]);
+  verifier('le courriel part en texte et mis en page', l.tetes['Content-Type'].startsWith('multipart/alternative') && l.page.includes('par la boîte de la mairie') && l.page.startsWith('<!doctype html>'), l.tetes['Content-Type']);
+  verifier('la signature reprend le nom, l\'adresse, le téléphone et les horaires', ['Mairie de Béchy', '57580\u00a0Béchy', '03 87 64 64 08'].every(x => l.texte.includes(x) && l.page.includes(x)) && / h .* à .* h/.test(l.texte.split('-- \n')[1] || ''), l.texte);
+  verifier('le blason voyage dans le courriel, rien n\'est chargé du site', l.cid && l.page.includes('src="cid:blason@komunae"') && l.image?.subarray(1, 4).toString() === 'PNG' && !/(src|background)="https?:/.test(l.page));
+  const base = () => sql("SELECT valeur FROM reglages WHERE cle='signature'")[0]?.[0] || '';
+  const signer = async (champs, essai = true) => { const n = recus.length; t = await m.faire('/gestion/reglages', { faire: essai ? 'signature-essai' : 'signature', s_nom: '', s_lignes: '', ...champs }); return essai && recus.length > n ? lettre(recus.at(-1)) : { texte: '', page: '' }; };
+  await m.faire('/gestion/reglages', boite);
+  l = await signer({ s_nom: 'Commune <b>de</b> Béchy', s_lignes: 'Le secrétariat\n<script>alert(1)</script> "x" https://exemple.fr/?a=1&b="onclick', s_coordonnees: '1' });
+  verifier('nom et lignes choisis, sans qu\'aucune balise ne passe', l.texte.includes('Commune <b>de</b> Béchy\nLe secrétariat') && l.page.includes('Commune &lt;b&gt;de') && !l.page.includes('<script') && !l.page.includes('<b>') && l.page.includes('href="https://exemple.fr/?a=1&amp;b="'), l.page.slice(-1600));
+  verifier('ce qui est décoché ne part pas', !l.image && !l.page.includes('<img') && !/\d h/.test(l.texte.split('-- \n')[1] || '') && l.texte.includes('03 87 64 64 08'), l.texte);
+  l = await signer({ s_blason: '1', s_image: new Blob([readFileSync(join(racine, 'tests/photo.jpg'))], { type: 'image/jpeg' }) });
+  const logo = JSON.parse(base()).image, range = () => existsSync(join(dossier, 'images', logo));
+  verifier('un logo prend la place du blason', /^[a-f0-9]{16}\.png$/.test(logo) && range() && l.image?.length > 500 && !l.texte.includes('03 87 64 64 08'), logo);
+  await signer({ s_image: new Blob(['ceci n\'est pas une image']) }, false); verifier('image illisible : rien n\'est changé', t.includes('pas lisible') && JSON.parse(base()).image === logo, t);
+  await signer({ s_blason: '1', s_coordonnees: '1', s_horaires: '1', s_sans_image: '1' }, false); verifier('logo retiré, son fichier aussi', JSON.parse(base()).image === null && !range());
+  r = await m.demander('/gestion/signature?s_essai=1&s_nom=' + encodeURIComponent('Essai <i>d\'ailleurs</i>') + '&s_coordonnees=1');
+  verifier('l\'aperçu suit la frappe et n\'enregistre rien', r.code === 200 && r.texte.includes('Essai &lt;i&gt;') && !r.texte.includes('<img') && !base().includes('ailleurs'), r.code);
+  verifier('l\'aperçu ne peut rien exécuter ni rien charger', /default-src 'none'.*frame-ancestors 'self'; sandbox/.test(r.tetes.get('content-security-policy') || ''), r.tetes.get('content-security-policy'));
+  r = await h.demander('/gestion/signature'); verifier('aperçu fermé au public', r.texte.includes('name="mdp"') && !r.texte.includes('03 87 64 64 08'));
+  const saine = base().replaceAll("'", "''");
+  sql(`UPDATE reglages SET valeur='{"nom":["x"],"lignes":7,"image":"../../komunae.sqlite","couleur":"red;background:url(//x)","blason":"non"}' WHERE cle='signature'`);
+  r = await m.demander('/gestion/signature'); verifier('un réglage trafiqué ne passe pas', r.code === 200 && r.texte.includes('Mairie de Béchy') && !r.texte.includes('url(') && !r.texte.includes('sqlite'), r.code);
+  sql(`UPDATE reglages SET valeur='${saine}' WHERE cle='signature'`);
+
   t = await m.faire('/gestion/reglages', { faire: 'boite-non' }); verifier('retour à l\'envoi par l\'hébergeur', t.includes('de nouveau par') && sql("SELECT valeur FROM reglages WHERE cle='boite'")[0][0] === 'null', t);
 
   // Sauvegarde
@@ -120,8 +154,8 @@ try {
   r = await m.poster('/gestion/sauvegarde', { faire: 'telecharger', mdp: MDP }, '/gestion/sauvegarde', true);
   const zip = join(modules, 'bonne.zip'); writeFileSync(zip, r.octets);
   const dedans = JSON.parse(php1('$z = new ZipArchive; $z->open($argv[1]); $l = []; for ($i = 0; $i < $z->numFiles; $i++) $l[] = $z->getNameIndex($i); echo json_encode($l);', zip).stdout || '[]');
-  const images = readdirSync(join(dossier, 'images'));
-  verifier('archive complète téléchargée', r.code === 200 && r.octets.subarray(0, 2).toString() === 'PK' && dedans.includes('komunae.sqlite') && dedans.includes('sauvegarde.json') && images.length > 0 && images.every(f => dedans.includes('images/' + f)), r.code + ' ' + dedans.join());
+  const images = readdirSync(join(dossier, 'images')).filter(f => f !== 'vues'); // les vues se refont toutes seules : elles ne partent pas
+  verifier('archive complète téléchargée', r.code === 200 && r.octets.subarray(0, 2).toString() === 'PK' && dedans.includes('komunae.sqlite') && dedans.includes('sauvegarde.json') && images.length > 0 && images.every(f => dedans.includes('images/' + f)) && !dedans.some(f => f.includes('vues')), r.code + ' ' + dedans.join());
   r = await m.demander('/gestion'); verifier('le rappel disparaît', !r.texte.includes('jamais faite') && r.texte.includes('class="fait"'));
 
   // Revenir à la copie du jour, puis revenir sur ce retour

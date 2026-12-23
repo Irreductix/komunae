@@ -34,7 +34,7 @@ Le cœur est dans `app/` et `assets/`. Chaque module tient dans son dossier, `mo
 | `app/base.php` | Base SQLite : sa structure, ses mises à niveau, les réglages |
 | `app/texte.php`, `app/dates.php` | Échapper, écrire les adresses, mettre en page le texte de la mairie ; dates, jours fériés, mairie ouverte ou fermée |
 | `app/securite.php` | Session, jetons de formulaire, compte connecté, journal, limites d'essais |
-| `app/courriels.php`, `app/boite.php` | Courriels du site ; envoi par la boîte aux lettres de la mairie |
+| `app/courriels.php`, `app/signature.php`, `app/boite.php` | Courriels du site ; leur mise en page et la signature de la commune ; envoi par la boîte aux lettres de la mairie |
 | `app/images.php` | Photos : rangement, tailles servies, format WebP, photothèque |
 | `app/couleurs.php`, `app/themes.php` | Couleurs tirées du blason, palette ; registre des thèmes, feuilles de style des thèmes et des modules |
 | `app/vue.php`, `app/carte.php` | Gabarit des pages publiques ; la commune en relief |
@@ -141,6 +141,14 @@ Mesuré sur une commune de 600 habitants, première visite de l'accueil : la pag
 - **Pictogrammes** dessinés pour le logiciel, pleins et taillés à 45 degrés comme son logo : `ICONES`, dans `app/icones.php`, avec la règle pour en ajouter un.
 - **État du site** : une page qui trie ce qui presse, ce qui mérite un geste et ce qui va (https, hébergeur nommé, copie à l'abri, courriels, double authentification, mise à jour), dit ce que le site occupe, et donne les lignes à copier pour demander de l'aide.
 - **Documents** : tous les PDF joints, où ils sont cités, et la suppression de ceux qui ne servent plus.
+
+## Signature des courriels
+
+Dans l'onglet « Courriels ». Chaque courriel du site finit par la signature de la commune : blason, nom, adresse, téléphone, courriel, site et horaires, repris de ses Réglages. La mairie peut changer le nom, ajouter quelques lignes, retirer ce qu'elle ne veut pas montrer, ou mettre un logo à la place du blason. L'aperçu, à côté, suit la frappe.
+
+- Rien de propre à une commune ne s'écrit dans le code : tout est dans le réglage `signature` de sa base, et une mise à jour n'y touche pas.
+- Un courriel part en deux versions, en texte simple et mis en page (`composerCourriel()` dans `app/signature.php`). Le blason voyage dans le courriel : aucune image n'est chargée depuis le site, donc rien ne dit à la mairie qui a lu.
+- Le texte est toujours échappé. Seules les adresses internet et les courriels y deviennent des liens.
 
 ## Courriels par la boîte de la mairie
 

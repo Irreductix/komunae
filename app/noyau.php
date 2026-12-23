@@ -7,7 +7,7 @@ declare(strict_types=1);
 const NOM = 'KOMUNÆ';
 /** Le site du logiciel, où mène son logo dans l'espace mairie. */
 const SITE_DU_LOGICIEL = 'https://komunae.fr/';
-const VERSION = '0.9.2';
+const VERSION = '0.9.3';
 /** Où signaler une faille du logiciel, en privé : un courriel ou l'adresse d'une page. */
 const FAILLES = 'https://github.com/Irreductix/komunae/security/advisories/new';
 define('RACINE', dirname(__DIR__));

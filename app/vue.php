@@ -523,6 +523,19 @@ function erreur(int $code, string $titre, string $texte = ''): never
             '</p></main></body></html>';
         exit();
     }
+    if (reglage('type') === 'vitrine' && function_exists('vPage')) {
+        // le site qui présente le logiciel a son propre habillage : il n'est pas une mairie
+        vPage(
+            $titre,
+            '<section class="large v-texte"><h1>' .
+                h($titre) .
+                '</h1><p>' .
+                h($texte) .
+                '</p><p><a class="btn" href="' .
+                chemin() .
+                '">Revenir à l\'accueil</a></p></section>',
+        );
+    }
     page(
         $titre,
         '<div class="large notice"><p>' .

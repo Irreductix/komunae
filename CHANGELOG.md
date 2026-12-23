@@ -2,6 +2,11 @@
 
 Un site installé prend chaque nouvelle version tout seul, dans la journée, sauf si la mairie préfère le faire elle-même.
 
+## 0.9.3
+
+- Les courriels du site sont mis en page et signés par la commune : son blason, ses coordonnées, ses horaires. La signature se règle dans l'onglet « Courriels », avec un aperçu. Une communauté de communes y met son logo.
+- Sur un site qui présente le logiciel, la page « La page a expiré » garde l'habillage de ce site.
+
 ## 0.9.2
 
 - Chaque site indique où signaler une faille du logiciel, en privé : `/.well-known/security.txt` mène à l'équipe, en plus de la mairie.

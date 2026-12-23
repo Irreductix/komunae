@@ -121,9 +121,10 @@ function boiteOuvrir(array $b): mixed
 
 /**
  * Envoie un courriel par la boîte. Rend une chaîne vide si le serveur l'a accepté, sinon la phrase à montrer.
+ * $corps : le contenu prêt à partir, et dans $plus les en-têtes qui le décrivent (voir composerCourriel() dans signature.php).
  * La liaison est gardée pendant la visite : quarante lettres aux habitants ne font pas quarante connexions.
  */
-function envoyerParBoite(array $b, string $a, string $nom, string $sujet, string $texte, array $plus = []): string
+function envoyerParBoite(array $b, string $a, string $nom, string $sujet, string $corps, array $plus): string
 {
     static $f = null,
         $cle = null;
@@ -166,9 +167,6 @@ function envoyerParBoite(array $b, string $a, string $nom, string $sujet, string
         'To' => "<$a>",
         'Subject' => mb_encode_mimeheader($sujet, 'UTF-8', 'B', "\r\n"),
         'Message-ID' => '<' . bin2hex(random_bytes(12)) . '@' . substr(strrchr($de, '@'), 1) . '>',
-        'MIME-Version' => '1.0',
-        'Content-Type' => 'text/plain; charset=UTF-8',
-        'Content-Transfer-Encoding' => 'base64',
         'Auto-Submitted' => 'auto-generated',
     ];
     foreach ($plus as $k => $v) {
@@ -180,7 +178,7 @@ function envoyerParBoite(array $b, string $a, string $nom, string $sujet, string
     foreach ($tetes as $k => $v) {
         $m .= "$k: $v\r\n";
     }
-    $m .= "\r\n" . chunk_split(base64_encode($texte));
+    $m .= "\r\n" . $corps;
     fwrite($f, preg_replace('/^\./m', '..', $m) . ".\r\n"); // un point seul sur une ligne finirait le message
     [$c, $dit] = boiteLire($f);
     return $c === 250 ? '' : $fin('Le serveur a refusé le message : ' . mb_substr($dit, 0, 120));

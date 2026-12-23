@@ -154,6 +154,7 @@ try {
   r = await h.demander('/orphelin/'); verifier('site sans installation fermé', r.code === 404 && !r.texte.includes('Quelle est votre commune') && !r.texte.includes('name="mdp"'), r.code);
   r = await h.poster('/orphelin/', { etape: 'creer', code: '57708', nom: 'Intrus', courriel: 'intrus@exemple.fr', mdp: 'une phrase assez longue' }, '/'); verifier('personne ne s\'y fait un compte', r.code === 404 && sql(join(dossier, 'sites', 'orphelin', 'komunae.sqlite'), 'SELECT count(*) FROM comptes')[0][0] === 0, r.code);
 
+  { const f = new FormData(); f.set('jeton', 'perime'); f.set('code', '57708'); r = await h.demander('/', { method: 'POST', body: f }); verifier('jeton périmé : la page garde l\'habillage du site', r.code === 403 && r.texte.includes('La page a expiré') && r.texte.includes('class="vitrine"') && !r.texte.includes('Mairie'), r.code); }
   r = await h.demander('/nimporte'); verifier('adresse inconnue', r.code === 404, r.code);
   r = await h.demander('/robots.txt'); verifier('robots de la vitrine', r.texte.includes('Disallow: /gestion') && !r.texte.includes('Disallow: /\n'));
   const erreurs = journal.split('\n').filter(l => /PHP (Warning|Notice|Fatal|Deprecated)|Uncaught|Error:|Exception/.test(l));
