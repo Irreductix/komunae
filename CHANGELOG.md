@@ -2,6 +2,15 @@
 
 Un site installé prend chaque nouvelle version tout seul, dans la journée, sauf si la mairie préfère le faire elle-même.
 
+## 0.9.4
+
+Le code de la 0.9.3 a été relu par [Ugur Celik (ucsurf)](https://uc.surf). Cette version traite les trois points qu'il a relevés. Périmètre et limites de cette relecture : [SECURITY](SECURITY.md#relecture-extérieure-du-code).
+
+- **À lire si vous installez sur votre propre serveur.** nginx ne lit pas le fichier `.htaccess`, et Apache peut avoir reçu l'ordre de l'ignorer : sans autre règle, la base du site se télécharge depuis Internet. La documentation donne la configuration complète, et comment ranger les données hors du dossier publié. Un hébergement web ordinaire, qui lit ce fichier, n'est pas concerné.
+- Le serveur vérifie lui-même que les données sont fermées à Internet, et refuse de créer le site si elles ne le sont pas. Jusqu'ici, seul le navigateur le vérifiait.
+- L'installateur en un fichier pose une clé d'installation : une fois le logiciel déplié, personne d'autre ne peut créer le site à la place de la mairie. Avec l'archive, la clé est au choix.
+- Sur son propre serveur, on peut nommer les relais dont le site croit les en-têtes (`KOMUNAE_RELAIS`).
+
 ## 0.9.3
 
 - Les courriels du site sont mis en page et signés par la commune : son blason, ses coordonnées, ses horaires. La signature se règle dans l'onglet « Courriels », avec un aperçu. Une communauté de communes y met son logo.

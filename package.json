@@ -7,7 +7,7 @@
     "forme": "prettier --write \"app/*.php\" \"modules/*/*.php\" \"themes/*/*.php\" \"exemples/*/*/*.php\" \"tests/*.php\"",
     "forme-verifier": "prettier --check \"app/*.php\" \"modules/*/*.php\" \"themes/*/*.php\" \"exemples/*/*/*.php\" \"tests/*.php\"",
     "accessibilite": "node tests/audit-accessibilite.mjs",
-    "epreuves": "node tests/epreuve.mjs && node tests/epreuve-reseau.mjs && node tests/epreuve-maj.mjs && node tests/epreuve-vitrine.mjs && node tests/epreuve-diffusion.mjs && node tests/epreuve-sauvegarde.mjs && node tests/epreuve-modules.mjs && node tests/epreuve-finitions.mjs && node tests/epreuve-contrat.mjs"
+    "epreuves": "node tests/epreuve.mjs && node tests/epreuve-reseau.mjs && node tests/epreuve-maj.mjs && node tests/epreuve-vitrine.mjs && node tests/epreuve-diffusion.mjs && node tests/epreuve-sauvegarde.mjs && node tests/epreuve-modules.mjs && node tests/epreuve-finitions.mjs && node tests/epreuve-contrat.mjs && node tests/epreuve-installation.mjs"
   },
   "devDependencies": {
     "axe-core": "^4.10.0",

@@ -7,9 +7,11 @@ declare(strict_types=1);
 const NOM = 'KOMUNÆ';
 /** Le site du logiciel, où mène son logo dans l'espace mairie. */
 const SITE_DU_LOGICIEL = 'https://komunae.fr/';
-const VERSION = '0.9.3';
+const VERSION = '0.9.4';
 /** Où signaler une faille du logiciel, en privé : un courriel ou l'adresse d'une page. */
 const FAILLES = 'https://github.com/Irreductix/komunae/security/advisories/new';
+/** La documentation technique, pour qui installe sur son propre serveur. */
+const DOCUMENTATION = 'https://github.com/Irreductix/komunae/blob/main/LISEZMOI.md';
 define('RACINE', dirname(__DIR__));
 define('DEPOT', getenv('KOMUNAE_DONNEES') ?: RACINE . '/donnees');
 

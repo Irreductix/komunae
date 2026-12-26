@@ -53,7 +53,7 @@ Rien n'oblige à tout ouvrir : un module éteint disparaît du site, sans rien e
 - **Il n'encaisse rien.** Une location de salle se règle en mairie, comme avant.
 - Il ne transmet pas les actes au contrôle de légalité : il les publie, et rappelle les délais.
 - Il n'envoie pas d'alerte sur le téléphone des habitants. Une commune abonnée à PanneauPocket peut afficher son panneau sur le site.
-- Il n'a pas encore été audité par un tiers, ni pour l'accessibilité ni pour la sécurité. Les contrôles sont internes, et la page « Accessibilité » de chaque site le dit.
+- Il n'a pas encore reçu d'audit officiel. Pour la sécurité, le code de la 0.9.3 a été [relu par une personne extérieure](SECURITY.md#relecture-extérieure-du-code), Ugur Celik (ucsurf), avec l'aide d'agents d'IA : ce n'est pas une certification. Pour l'accessibilité, les contrôles sont internes, et la page « Accessibilité » de chaque site le dit.
 - Il recueille des données d'habitants (messages, demandes de salle, rendez-vous), à inscrire au registre des traitements de la mairie. Les plus anciennes s'effacent toutes seules.
 
 ## Essayer
@@ -75,6 +75,8 @@ php -S localhost:8080 index.php
 3. Écrivez le nom de la commune et créez votre compte.
 
 Une offre web ordinaire suffit, avec PHP 8.3 et ses extensions courantes : tout tient dans un fichier SQLite. Le site reste fermé au public jusqu'à ce que la mairie l'ouvre.
+
+Sur votre propre serveur, surtout avec nginx, lisez d'abord [les règles à poser](LISEZMOI.md#sur-votre-propre-serveur) : ce sont elles qui ferment les données à Internet.
 
 | Vous cherchez | Lisez |
 |---|---|

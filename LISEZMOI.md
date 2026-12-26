@@ -7,9 +7,75 @@ Un site de commune qui se remplit tout seul, et que la mairie tient à jour sans
 `php tests/paquet.php sortie/komunae.zip` fabrique l'archive à déposer et l'installateur en un seul fichier. Une mairie dépose `installer-komunae.php` dans le dossier de son site et ouvre son adresse.
 
 - `index.php` vérifie le serveur (version de PHP, extensions, écriture) et dit quoi régler.
-- La page d'installation s'arrête si le dossier `donnees` est lisible depuis Internet, ou si les adresses n'aboutissent pas.
+- L'installation s'arrête si le dossier `donnees` est lisible depuis Internet, ou si les adresses n'aboutissent pas. Le serveur se rend visite pour le vérifier (`app/garde.php`), et le navigateur aussi (`assets/installation.js`). Certains hébergeurs empêchent un site de se joindre lui-même : le navigateur fait alors foi. Si aucun des deux n'a pu vérifier, rien n'est créé.
+- **Clé d'installation.** Tant que le site n'est pas créé, le premier venu pourrait le faire à la place de la mairie. L'installateur en un fichier tire donc une clé au hasard, l'écrit dans `donnees/cle-installation.txt` et la donne au navigateur : la mairie n'a rien à taper. Depuis un autre appareil, la page la demande. Avec l'archive, la protection est au choix : déposez ce fichier, avec 16 signes au moins, avant d'ouvrir le site. La clé est effacée une fois le site créé. Reste un court moment, entre le dépôt de l'installateur et son ouverture : ouvrez-le tout de suite.
 - Un site neuf reste fermé au public jusqu'au bouton « Ouvrir le site au public » de l'espace mairie.
 - Installé en https, le site renvoie ensuite toutes les visites en https.
+
+## Sur votre propre serveur
+
+Chez un hébergeur web ordinaire, rien à faire : le fichier `.htaccess` ferme les dossiers `app` et `donnees`. **Sur votre propre serveur, c'est à vous de les fermer.** nginx ne lit jamais ce fichier, et Apache l'ignore quand `AllowOverride` vaut `None`, ce qui est son réglage d'origine. Sans règle, n'importe qui télécharge `donnees/komunae.sqlite` : les comptes, les messages des habitants, le mot de passe de la boîte d'envoi.
+
+**Les données hors du dossier publié.** C'est le plus sûr : aucune adresse n'y mène, même si une règle saute un jour. Créez un dossier que PHP peut écrire, par exemple `/var/lib/komunae`, et donnez-le par la variable `KOMUNAE_DONNEES` avant d'installer. Pour un site déjà installé, déplacez-y tout le contenu de `donnees/`, site arrêté.
+
+**nginx**, avec PHP-FPM. Le site est ici dans `/var/www/komunae` ; adaptez le nom, le dossier et l'adresse de PHP.
+
+```nginx
+server {
+    listen 80;
+    server_name mairie-exemple.fr;
+    root /var/www/komunae;
+    client_max_body_size 32m;
+
+    # Fermés à Internet : le code, les données, les fichiers cachés. N'en retirez aucun.
+    location ^~ /.well-known/acme-challenge/ { try_files $uri =404; }
+    location ~ ^/(app|donnees|demo|tests|modules|themes|exemples)(/|$) { return 403; }
+    location ~ ^/\.(?!well-known) { return 403; }
+
+    # Les fichiers fixes. Leur adresse change à chaque version : ils se gardent un an.
+    location ^~ /assets/ { try_files $uri =404; expires 1y; }
+
+    # Tout le reste est une page du site, et index.php est le seul programme qui s'exécute.
+    location / { rewrite ^ /index.php last; }
+    location = /index.php {
+        internal;
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/index.php;
+        fastcgi_param SCRIPT_NAME /index.php;
+        fastcgi_param KOMUNAE_DONNEES /var/lib/komunae;
+        fastcgi_read_timeout 120s;
+        fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+    }
+
+    gzip on;
+    gzip_types text/css application/javascript text/javascript application/json application/xml image/svg+xml;
+}
+```
+
+**Apache.** Autorisez le `.htaccess` du site, avec le module `mod_rewrite` :
+
+```apache
+<Directory /var/www/komunae>
+    AllowOverride All
+    Require all granted
+</Directory>
+SetEnv KOMUNAE_DONNEES /var/lib/komunae
+```
+
+**Vérifiez, avant et après l'installation.** Ces deux adresses doivent répondre 403 ou 404, jamais 200 :
+
+```bash
+curl -I https://mairie-exemple.fr/donnees/temoin.txt
+curl -I https://mairie-exemple.fr/app/noyau.php
+```
+
+Trois variables se posent au même endroit que `KOMUNAE_DONNEES` :
+
+| Variable | À quoi elle sert |
+|---|---|
+| `KOMUNAE_DONNEES` | Le dossier des données, de préférence hors du dossier publié |
+| `KOMUNAE_CLE` | Une clé d'installation de 16 signes au moins, demandée avant de créer le site |
+| `KOMUNAE_RELAIS` | Les relais (répartiteur de charge, proxy) dont le site croit les en-têtes `X-Forwarded-For` et `X-Forwarded-Proto` : adresses ou plages, `127.0.0.1, 10.0.0.0/24`, ou `aucun`. Sans ce réglage, `X-Forwarded-For` n'est lu que si la visite vient d'une adresse de réseau interne, et `X-Forwarded-Proto` est toujours lu : chez un hébergeur du commerce, la mairie ne connaît pas l'adresse du relais, et un refus ferait tourner le site en rond entre http et https. À régler si des visiteurs arrivent directement d'un réseau interne : sans cela, ils peuvent se faire passer pour une autre adresse et contourner les limites d'essais par adresse. Les limites par compte et pour tous restent |
 
 ## Essayer une autre commune
 
@@ -49,7 +115,7 @@ Le cœur est dans `app/` et `assets/`. Chaque module tient dans son dossier, `mo
 | `app/gestion-versions.php` | Historique des pages et des publications |
 | `modules/<clé>/module.php` | Un module : ses fonctions, puis sa déclaration (nom, pages, écran de mairie, blocs, recherche, tables) |
 | `themes/<clé>/theme.php` | Un thème : sa déclaration, et son haut d'accueil s'il en écrit un |
-| `app/sources.php`, `app/installation.php` | Données publiques et création du site ; première ouverture |
+| `app/sources.php`, `app/installation.php`, `app/garde.php` | Données publiques et création du site ; première ouverture ; ce qui est vérifié avant : clé d'installation, données fermées à Internet |
 | `app/diffusion.php` | Plan du site, fil d'actualités, agenda pour le téléphone, recherche, compteur de visites, effacement automatique |
 | `app/reprise.php` | Reprise des pages et des photos de l'ancien site de la commune |
 | `app/sauvegarde.php` | Copie quotidienne, archive complète, restauration |
@@ -123,14 +189,14 @@ Dans le code : `donnees()` rend le dossier du site en cours, `prefixe()` le déb
 - **Photos.** Chacune est gardée une fois, en grand. Le navigateur demande la taille qui convient à l'écran (480, 960 points ou l'original) et le format le plus léger qu'il sait lire (WebP quand le serveur sait l'écrire). Les vues sont fabriquées à la première demande et rangées dans `donnees/images/vues` : ce dossier peut être vidé, il se refait. Les photos du bas de page ne se chargent qu'à l'arrivée du lecteur. Tout est dans `app/images.php`.
 - **Blason** servi en 96 points au lieu de l'original.
 - **Carte de l'accueil.** Les contours des communes voisines sont écrits en écarts d'un point au suivant (`tracer()` dans `app/carte.php`) : un tiers de moins.
-- **Serveur.** Le `.htaccess` demande la compression des pages et la garde pendant un an des fichiers du dossier `assets`. Chacun est appelé avec sa version (`actif()`), donc personne ne garde un vieux fichier. Ces règles sont ignorées sans dommage par un serveur qui ne les connaît pas.
+- **Serveur.** Le `.htaccess` demande la compression des pages et la garde pendant un an des fichiers du dossier `assets`. Chacun est appelé avec sa version (`actif()`), donc personne ne garde un vieux fichier. Un serveur qui ignore ces deux règles sert le site plus lentement, sans autre dommage. **Ce n'est pas vrai des règles qui ferment `app` et `donnees`, dans le même fichier : là où elles sont ignorées, la base se télécharge depuis Internet.** Voir « Sur votre propre serveur ».
 - **Police** des textes demandée dès l'en-tête. Quand un fichier de police change, augmenter `VERSION_POLICES` (`app/vue.php`) et le `?v=` des trois feuilles de style.
 
 Mesuré sur une commune de 600 habitants, première visite de l'accueil : la page passe de 76 à 54 Ko (de 26 à 17 Ko une fois compressée), le blason de 106 à 11 Ko, la photo de la carte de 252 à 119 Ko.
 
 ## Installer en un seul fichier
 
-`tests\paquet.php` fabrique l'archive et, à côté, `installer-komunae.php` : la mairie dépose ce seul fichier chez son hébergeur et l'ouvre dans son navigateur. Il vérifie le serveur, déplie le logiciel à côté de lui, s'efface, et laisse la place à l'écran « Quelle est votre commune ? ». Il refuse d'écrire dans un dossier qui contient déjà un site.
+`tests\paquet.php` fabrique l'archive et, à côté, `installer-komunae.php` : la mairie dépose ce seul fichier chez son hébergeur et l'ouvre dans son navigateur. Il vérifie le serveur, pose la clé d'installation, déplie le logiciel à côté de lui, s'efface, et laisse la place à l'écran « Quelle est votre commune ? ». Il refuse d'écrire dans un dossier qui contient déjà un site.
 
 ## Thèmes et espace mairie
 
@@ -246,12 +312,13 @@ Chaque personne choisit, en haut de l'espace mairie. Le mode simple allège le m
 - Un nom de fichier lu dans la base ne touche un fichier qu'après `cheminImage()` ou `cheminPdf()`, et une restauration relit ce qu'elle ramène (`assainirRestauration()` dans `app/sauvegarde.php`) : une sauvegarde modifiée à la main ne fait ni lire ni effacer un fichier d'ailleurs, et ne remplace ni la boîte d'envoi ni les règles de sécurité du site en place.
 - Un module ou un thème mal écrit ne fait pas tomber le site : voir « Écrire un module » dans `CONTRIBUER.md`.
 - Les actions sensibles sont notées dans le journal, visible dans l'onglet « Sécurité ».
-- L'espace mairie revérifie à chaque passage d'un responsable que `donnees/` n'est pas lisible depuis Internet.
+- L'installation est refusée tant que `donnees/` est lisible depuis Internet, et l'espace mairie le revérifie à chaque passage d'un responsable. Sur son propre serveur, le plus sûr est de sortir ce dossier de ce qui est publié : voir « Sur votre propre serveur ».
 - **Mot de passe fort obligatoire** (`motDePasseRefuse()` dans `app/comptes.php`) : 12 caractères au moins, puis trois sortes de signes parmi minuscules, majuscules, chiffres et autres, ou une phrase de 16 caractères. Sont refusés les mots courants même entourés de chiffres, et ce qui se réduit au nom, au courriel ou à la commune. Une jauge le dit pendant la saisie (`assets/force.js`). Dans « Sécurité », la mairie peut porter la longueur à 14 ou 16.
 - Double authentification, proposée à chacun dans « Mon compte » et dans les premiers pas : une application de codes sur le téléphone (Google Authenticator, Microsoft Authenticator, FreeOTP, Aegis : norme TOTP), huit codes de secours, et un autre responsable peut la retirer si le téléphone est perdu. Le QR code est fabriqué par le site lui-même : le secret ne passe par aucun service extérieur. Dans « Sécurité », la mairie voit qui a protégé son compte et peut rendre la double authentification obligatoire, pour les responsables ou pour tous : qui ne l'a pas est conduit à l'activer avant d'aller plus loin. Pour l'exiger, il faut l'avoir soi-même.
 - Pour les essais, la variable `KOMUNAE_COURRIELS` désigne un dossier où les courriels sont écrits au lieu d'être envoyés.
 - Une première relecture de sécurité, interne, a été faite le 21 décembre 2026. Ses deux failles sérieuses (jeton de formulaire vide accepté, session d'un compte supprimé reprise par le compte suivant) sont corrigées, et chacune a son contrôle dans l'épreuve.
 - Deux autres relectures internes ont été faites le 22 décembre 2026, après la refonte en modules et thèmes autonomes : l'une sur le contrat des extensions, les mises à jour et les modules les plus récents, l'autre sur tout ce qui n'avait jamais été relu (courriels, sauvegarde, photos, comptes, rendez-vous, consultations, annuaire). Une faille sérieuse a été trouvée et corrigée : après la restauration d'une sauvegarde modifiée à la main, un responsable pouvait faire lire ou effacer des fichiers hors de son site, y compris ceux d'une autre commune de la même communauté de communes. Les autres points corrigés : une session créée pour chaque visite, des rendez-vous et des réponses aux consultations sans limite par connexion, le mot de passe de la boîte d'envoi dans l'archive « Tout récupérer », un module mal écrit qui pouvait arrêter tout le site. Chacun a son contrôle dans les épreuves.
+- Le code de la 0.9.3 a été relu en décembre 2026 par une personne extérieure, Ugur Celik (ucsurf) : version, périmètre et limites sont dans [SECURITY.md](SECURITY.md#relecture-extérieure-du-code). Un point grave (les données lisibles sur un serveur qui ignore le `.htaccess`) et deux faibles (le premier venu pouvait installer le site, les relais étaient crus sans liste) sont traités dans la 0.9.4. Un seul garde un choix différent de celui proposé : sans `KOMUNAE_RELAIS`, le site se comporte comme avant, pour ne pas tourner en rond chez un hébergeur du commerce.
 - Limites connues et acceptées : quelqu'un qui dispose de nombreuses adresses peut encore envoyer des demandes de rendez-vous en nombre (trois par jour et par connexion, quarante en attente au plus), que la mairie écarte d'un bouton, mais il ne retient plus aucun créneau ; soixante mauvais mots de passe en un quart d'heure sur un même compte le ferment à tous pendant ce quart d'heure, y compris à son titulaire, qui garde le lien « mot de passe oublié » ; le mot de passe de la boîte d'envoi est en clair dans la base, donc dans les sauvegardes complètes.
 
 ## Mises à jour
@@ -269,18 +336,18 @@ Qui publie sa propre variante du logiciel crée sa clé avec `php tests/publier.
 
 ## Contrôles
 
-`node tests/epreuve.mjs` installe Béchy dans un dossier temporaire et joue la mairie et l'habitant. `node tests/epreuve-reseau.mjs` joue une communauté de communes, `node tests/epreuve-maj.mjs` les mises à jour signées, sur une copie du logiciel, `node tests/epreuve-vitrine.mjs` la vitrine et ses aperçus, `node tests/epreuve-diffusion.mjs` le plan du site, le partage, l'agenda, la recherche, le compteur et la reprise d'un ancien site, `node tests/epreuve-sauvegarde.mjs` les courriels et la sauvegarde, `node tests/epreuve-modules.mjs` les rendez-vous, les consultations et l'annuaire, `node tests/epreuve-finitions.mjs` les photos, la fiche de la mairie, l'apparence, les thèmes, l'espace mairie, l'historique et les modules les plus récents, `node tests/epreuve-contrat.mjs` le contrat des modules et des thèmes. `npm run epreuves` les joue toutes, l'une après l'autre. Une seule épreuve à la fois : le serveur d'essai de PHP ne traite qu'une demande à la fois. Avec `BASE=http://adresse`, elle juge un serveur déjà lancé et pas encore installé.
+`node tests/epreuve.mjs` installe Béchy dans un dossier temporaire et joue la mairie et l'habitant. `node tests/epreuve-reseau.mjs` joue une communauté de communes, `node tests/epreuve-maj.mjs` les mises à jour signées, sur une copie du logiciel, `node tests/epreuve-vitrine.mjs` la vitrine et ses aperçus, `node tests/epreuve-diffusion.mjs` le plan du site, le partage, l'agenda, la recherche, le compteur et la reprise d'un ancien site, `node tests/epreuve-sauvegarde.mjs` les courriels et la sauvegarde, `node tests/epreuve-modules.mjs` les rendez-vous, les consultations et l'annuaire, `node tests/epreuve-finitions.mjs` les photos, la fiche de la mairie, l'apparence, les thèmes, l'espace mairie, l'historique et les modules les plus récents, `node tests/epreuve-contrat.mjs` le contrat des modules et des thèmes, `node tests/epreuve-installation.mjs` l'installateur, la clé d'installation, les données fermées à Internet et les relais. `npm run epreuves` les joue toutes, l'une après l'autre. Une seule épreuve à la fois : le serveur d'essai de PHP ne traite qu'une demande à la fois. Avec `BASE=http://adresse`, elle juge un serveur déjà lancé et pas encore installé.
 
 ## Ce qui manque avant un usage réel
 
-- Essais chez d'autres hébergeurs. L'installation a été faite chez un hébergeur du commerce et sur un serveur nginx ; les épreuves complètes n'ont tourné que sur un poste et dans un conteneur Apache.
-- Audits de sécurité et d'accessibilité par un tiers.
+- Essais chez d'autres hébergeurs. L'installation a été faite chez un hébergeur du commerce et sur un serveur nginx, avec la configuration donnée dans « Sur votre propre serveur » ; les épreuves complètes n'ont tourné que sur un poste et dans un conteneur Apache.
+- Un audit d'accessibilité par un tiers, et un audit de sécurité complet, avec des essais d'intrusion : la relecture extérieure de décembre 2026 a porté sur le code seulement.
 - Une seconde clé, de secours, que les sites accepteraient si la première était perdue.
 - La vitrine a été relue par un second regard le 21 décembre 2026, sans faille grave. Deux limites sont connues et acceptées : quelqu'un de décidé peut atteindre la limite de l'heure et fermer la fabrication à tous jusqu'à l'heure suivante, et un aperçu montre sans relecture le blason et la photo que Wikidata donne pour la commune.
 - Extensions signées par l'équipe.
 - Communauté de communes : sites par sous-domaine, communes hébergées ailleurs, photos dans les pages communes.
 - Une sauvegarde qui sort toute seule de l'hébergeur (aujourd'hui, c'est la mairie qui télécharge l'archive).
-- Courriels, sauvegarde, thèmes, éditeur, brouillons, installateur en un fichier, rendez-vous, consultations, annuaire, tailles de photos, feuille de style en plus, page « Se soigner », documents, blocs de l'accueil, règles de sécurité, air et eau, démarches, déchets, travaux, cantine, bulletin, urbanisme et les trois thèmes à la disposition différente ont été relus par un second regard le 22 décembre 2026, après la refonte en modules et thèmes autonomes : voir « Comptes et sécurité ». Restent hors de ces relectures : l'installateur en un fichier, et ce qui avait été relu la veille sans l'être de nouveau (reprise d'un ancien site, vitrine, salles, conseil, console de la communauté de communes hors du passage vers une commune, modules arrêtés, cimetière, matériel, lettre et signalements).
+- Courriels, sauvegarde, thèmes, éditeur, brouillons, installateur en un fichier, rendez-vous, consultations, annuaire, tailles de photos, feuille de style en plus, page « Se soigner », documents, blocs de l'accueil, règles de sécurité, air et eau, démarches, déchets, travaux, cantine, bulletin, urbanisme et les trois thèmes à la disposition différente ont été relus par un second regard le 22 décembre 2026, après la refonte en modules et thèmes autonomes : voir « Comptes et sécurité ». Restent hors de ces relectures internes : l'installateur en un fichier, et ce qui avait été relu la veille sans l'être de nouveau (reprise d'un ancien site, vitrine, salles, conseil, console de la communauté de communes hors du passage vers une commune, modules arrêtés, cimetière, matériel, lettre et signalements).
 - « Se soigner » dépend du site de L'atlas des soins : s'il ne répond pas, la page le dit mal. À terme, l'Atlas pourrait publier un petit fichier par commune, que le site afficherait lui-même, sans que le navigateur du visiteur aille ailleurs.
 - Accessibilité : le site passe l'audit automatique (axe-core, règles WCAG 2.1 A et AA) sur une centaine de pages et d'écrans, dans les thèmes et les trois ambiances, panneau d'accessibilité ouvert et réglages du visiteur posés compris, et un parcours au clavier. Les pages sont aussi regardées de 320 à 2500 points de large avec le texte au plus grand et les lignes écartées, sans chevauchement. Il n'a pas été essayé avec un lecteur d'écran, ni audité selon le RGAA par un tiers : sa page « Accessibilité » le déclare donc non conforme, et dit ce qui a été vérifié. `npm run accessibilite -- http://adresse` rejoue l'audit.
 - Deux personnes qui modifient la même liste au même moment ne s'écrasent plus (`modifierReglage()`), mais cela n'a pas été éprouvé sous charge : le serveur d'essai ne traite qu'une demande à la fois.

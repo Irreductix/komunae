@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 require_once RACINE . '/app/sources.php';
 require_once RACINE . '/app/comptes.php';
+require_once RACINE . '/app/garde.php';
 
-function ecran(string $titre, string $corps): never
+/** $verifier : le navigateur vérifie de son côté que les données sont fermées et que les adresses aboutissent. */
+function ecran(string $titre, string $corps, bool $verifier = true): never
 {
     entetes();
     echo '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' .
@@ -22,13 +24,13 @@ function ecran(string $titre, string $corps): never
         (installe() ? '' : nonSecurise()) .
         $corps .
         '</main>' .
-        (installe()
+        (installe() || !$verifier
             ? ''
             : '<script src="' .
                 actif('installation.js') .
-                '" data-temoin="' .
-                fixe('donnees/temoin.txt') .
-                '" data-adresse="' .
+                '"' .
+                (adresseTemoin() ? ' data-temoin="' . h(adresseTemoin()) . '"' : '') .
+                ' data-adresse="' .
                 chemin('mairie') .
                 '" defer></script>') .
         '<script src="' .
@@ -58,6 +60,13 @@ function installation(bool $post): never
 {
     if ($post) {
         verifierJeton();
+    }
+    exigerCle($post);
+    if (in_array($_GET['arret'] ?? null, ['donnees', 'adresses'], true)) {
+        ecranArret($_GET['arret']); // le navigateur a trouvé les données ouvertes, ou des adresses qui n'aboutissent pas
+    }
+    if ($post && in_array(champ('etape'), ['creer', 'creer-reseau', 'creer-vitrine'], true)) {
+        exigerDonneesFermees();
     }
     $code = $post ? champ('code', 9) : (is_string($_GET['commune'] ?? null) ? $_GET['commune'] : '');
 
@@ -100,6 +109,7 @@ function installation(bool $post): never
             random_int(1000, 2000000000),
         ]);
         bd()->commit();
+        oublierCle();
         if (origine() !== '') {
             regler('url_site', origine());
         }
@@ -155,6 +165,7 @@ function installation(bool $post): never
             random_int(1000, 2000000000),
         ]);
         bd()->commit();
+        oublierCle();
         if (origine() !== '') {
             regler('url_site', origine());
         }
@@ -236,6 +247,7 @@ function installation(bool $post): never
             random_int(1000, 2000000000),
         ]);
         bd()->commit();
+        oublierCle();
         if (origine() !== '') {
             regler('url_site', origine());
         }

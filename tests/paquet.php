@@ -41,6 +41,13 @@ fseek($f, __COMPILER_HALT_OFFSET__);
 file_put_contents($z, base64_decode(stream_get_contents($f)));
 fclose($f);
 if (hash_file('sha256', $z) !== '@EMPREINTE@') { unlink($z); $dire('Le fichier est arrivé abîmé', 'Le transfert a coupé le fichier en route. Supprimez-le chez l\'hébergeur et déposez-le de nouveau.'); }
+// La clé d'installation, écrite avant le logiciel : tant que le site n'est pas créé, lui seul et ce navigateur la connaissent. Le premier venu ne peut pas l'installer à la place de la mairie.
+$o = getenv('KOMUNAE_DONNEES') ? getenv('KOMUNAE_DONNEES') : $d . '/donnees';
+$c = bin2hex(random_bytes(16));
+if ((is_dir($o) || @mkdir($o, 0750, true)) && @file_put_contents($o . '/cle-installation.txt', $c . "\n")) {
+    @chmod($o . '/cle-installation.txt', 0600);
+    setcookie('komunae-cle', $c, array('path' => '/', 'httponly' => true, 'samesite' => 'Lax', 'secure' => !empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off'));
+}
 $a = new ZipArchive();
 if ($a->open($z) !== true || !$a->extractTo($d)) { @unlink($z); $dire('Le logiciel n\'a pas pu être déplié', 'La place manque peut-être chez l\'hébergeur. Écrivez à son support : « Mon site ne parvient pas à extraire une archive zip dans son dossier. »'); }
 $a->close();

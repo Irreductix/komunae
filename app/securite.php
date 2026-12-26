@@ -7,7 +7,48 @@ declare(strict_types=1);
 function enHttps(): bool
 {
     return !in_array(strtolower($_SERVER['HTTPS'] ?? ''), ['', 'off'], true) ||
-        ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+        (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' &&
+            (!relaisDeclares() || relais($_SERVER['REMOTE_ADDR'] ?? '')));
+}
+
+/**
+ * Les relais dont le site croit les en-têtes X-Forwarded-For et X-Forwarded-Proto, quand l'administrateur du serveur les a nommés
+ * dans la variable KOMUNAE_RELAIS : des adresses ou des plages, « 127.0.0.1, 10.0.0.0/24 », ou « aucun ». Vide : rien n'est réglé.
+ * Chez un hébergeur du commerce, la mairie ne connaît pas ces adresses, et un refus d'office y ferait tourner le site en rond
+ * entre http et https : le réglage se fait donc à la main, sur son propre serveur.
+ */
+function relaisDeclares(): array
+{
+    return preg_split('/[\s,]+/', (string) getenv('KOMUNAE_RELAIS'), -1, PREG_SPLIT_NO_EMPTY);
+}
+
+/** Vrai si cette adresse est celle d'un relais à croire : un de ceux qui sont déclarés, ou, sans réglage, une adresse de réseau interne. */
+function relais(string $ip): bool
+{
+    if ($l = relaisDeclares()) {
+        return (bool) array_filter($l, fn($plage) => dansPlage($ip, $plage));
+    }
+    return filter_var($ip, FILTER_VALIDATE_IP) &&
+        !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE);
+}
+
+/** Vrai si l'adresse est dans la plage : « 10.0.0.0/24 », « 2001:db8::/32 », ou une adresse seule. */
+function dansPlage(string $ip, string $plage): bool
+{
+    [$reseau, $bits] = explode('/', $plage, 2) + [1 => null];
+    $a = @inet_pton($ip);
+    $b = @inet_pton($reseau);
+    if ($a === false || $b === false || strlen($a) !== strlen($b)) {
+        return false;
+    }
+    $bits ??= (string) (strlen($a) * 8);
+    if (!ctype_digit($bits) || (int) $bits > strlen($a) * 8) {
+        return false;
+    }
+    $n = intdiv((int) $bits, 8);
+    $reste = (int) $bits % 8;
+    return substr($a, 0, $n) === substr($b, 0, $n) &&
+        ($reste === 0 || (ord($a[$n]) ^ ord($b[$n])) >> (8 - $reste) === 0);
 }
 
 /** Tant que la mairie n'a pas ouvert le site, elle est seule à le voir. Un site d'avant ce réglage est ouvert. */
@@ -200,13 +241,15 @@ function noter(string $quoi, ?string $qui = null): void
 function adresseVisiteur(): string
 {
     $ip = $_SERVER['REMOTE_ADDR'] ?? 'local';
-    if (
-        filter_var($ip, FILTER_VALIDATE_IP) &&
-        !filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)
-    ) {
-        $l = array_map('trim', explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? '')));
-        if (filter_var(end($l), FILTER_VALIDATE_IP)) {
-            $ip = end($l);
+    if (relais($ip)) {
+        foreach (array_reverse(explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''))) as $x) {
+            if (!filter_var($x = trim($x), FILTER_VALIDATE_IP)) {
+                break;
+            }
+            $ip = $x;
+            if (!relaisDeclares() || !relais($x)) {
+                break;
+            } // plusieurs relais déclarés à la suite : on remonte jusqu'au premier qui n'en est pas un
         }
     }
     if (filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6)) {
@@ -246,6 +289,26 @@ function hotePublic(string $hote, bool $essai = false): ?string
         } // adresses partagées des opérateurs
     }
     return $ips[0];
+}
+
+/**
+ * L'adresse, vue d'Internet, du fichier témoin du dossier des données : il ne contient aucun secret, et personne ne doit pouvoir le lire.
+ * null : le dossier est hors de ce que le serveur publie (variable KOMUNAE_DONNEES), aucune adresse n'y mène.
+ */
+function adresseTemoin(): ?string
+{
+    $d = realpath(DEPOT);
+    foreach (
+        [[RACINE, html_entity_decode(fixe(''))], [(string) ($_SERVER['DOCUMENT_ROOT'] ?? ''), '/']]
+        as [$dossier, $adresse]
+    ) {
+        $r = $dossier === '' ? false : realpath($dossier);
+        if ($d && $r && str_starts_with($d . DIRECTORY_SEPARATOR, rtrim($r, '/\\') . DIRECTORY_SEPARATOR)) {
+            $reste = strtr(substr($d, strlen(rtrim($r, '/\\'))), '\\', '/');
+            return rtrim($adresse, '/') . implode('/', array_map('rawurlencode', explode('/', $reste))) . '/temoin.txt';
+        }
+    }
+    return null;
 }
 
 /** Limite les essais répétés (connexion, formulaires publics). */

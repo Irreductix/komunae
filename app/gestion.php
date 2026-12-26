@@ -417,7 +417,7 @@ function g(string $titre, string $corps, string $actif = '', bool $nu = false): 
         '</main></div><script src="' .
         actif('gestion.js') .
         '"' .
-        (responsable() ? ' data-temoin="' . fixe('donnees/temoin.txt') . '"' : '') .
+        (responsable() && adresseTemoin() ? ' data-temoin="' . h(adresseTemoin()) . '"' : '') .
         ' defer></script><script src="' .
         actif('editeur.js') .
         '" defer></script><script src="' .
